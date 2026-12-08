@@ -1,0 +1,5 @@
+---- g_tRFds Matches (4 in 1 files) ----
+Input_manager.c (input):static fd_set g_tRFds;
+Input_manager.c (input):	FD_ZERO(&g_tRFds);
+Input_manager.c (input):			FD_SET(ptTmp->iFd, &g_tRFds);
+Input_manager.c (input):	tRFds = g_tRFds;

@@ -1,0 +1,819 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head id="Head"><title>
+	P2P的原理和常见的实现方式(为libjingle开路) - 高调coding，低调做人 - C++博客
+</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta id="metaKeywords" name="keywords" content="P2P的原理和常见的实现方式(为libjingle开路)"><link type="text/css" rel="stylesheet" href="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/common.css"><link id="MainCss" type="text/css" rel="stylesheet" href="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/style2.css"><link id="RSSLink" title="RSS" type="application/rss+xml" rel="alternate" href="http://www.cppblog.com/peakflys/rss.aspx"><script src="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/ga.js" async="" type="text/javascript"></script><script src="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/osd.js" type="text/javascript"></script></head>
+<body>
+    <form name="Form1" method="post" action="197562.html" onsubmit="javascript:return WebForm_OnSubmit();" id="Form1">
+<div>
+<input name="__EVENTTARGET" id="__EVENTTARGET" value="" type="hidden">
+<input name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" type="hidden">
+<input name="__VIEWSTATE" id="
+__VIEWSTATE" value="" type="hidden">
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['Form1'];
+if (!theForm) {
+    theForm = document.Form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/WebResource.js" type="text/javascript"></script>
+
+<script language="JavaScript">
+									function ctlent(evt,id)
+											{
+												if(evt.ctrlKey && evt.keyCode == 13)
+												{	
+													try
+													{
+														TempSave(id);
+													}
+													catch(ex)
+													{
+													}
+													finally
+													{
+													    __doPostBack('AjaxHolder$PostComment$btnSubmit','')
+													}
+												}
+		
+												}</script>
+												<script language="JavaScript">function SetReplyAuhor(author){document.getElementById('AjaxHolder_PostComment_tbComment').value+="@"+author+"\n";document.getElementById('AjaxHolder_PostComment_tbComment').focus();return false}</script>
+<script src="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/ScriptResource.js" type="text/javascript"></script>
+<script src="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/ScriptResource_003.js" type="text/javascript"></script>
+<script src="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/ScriptResource_002.js" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+function WebForm_OnSubmit() {
+if (typeof(ValidatorOnSubmit) == "function" && ValidatorOnSubmit() == false) return false;
+return true;
+}
+//]]>
+</script>
+
+        
+			<script> 
+			if(screen.availWidth>1200) 
+			{ 
+				MainCss.href = '/Skins/BOOK/style2.css';
+			} 
+			</script>
+			
+<div id="header">
+<div id="HeaderTitle">
+<div id="Title">
+<a id="Header1_HeaderTitle" class="headermaintitle" href="http://www.cppblog.com/peakflys/">高调coding，低调做人</a>
+</div>
+<div id="subTitle">peakflys</div>
+</div>
+</div>
+
+			<div id="main">
+				
+					
+	<div class="post">
+		<h2>
+			<a id="viewpost1_TitleUrl" href="http://www.cppblog.com/peakflys/archive/2013/01/25/197562.html">P2P的原理和常见的实现方式(为libjingle开路)</a>
+		</h2>
+		<div>&nbsp;&nbsp;&nbsp;为了项目的后期IM应用，最近在研究libjingle，中间看了也收集了很多资料，感慨网上很多资
+料要么太过于纠结协议（如STUN、ICE等）实现细节，要么中间有很多纰漏。最后去伪存真，归纳总结了一下，希望对以后的同行有些许帮助。<br>&nbsp;
+ &nbsp;如果有什么需要讨论或者指正的，欢迎留言或者邮件peakflys@gmail.com &nbsp; &nbsp; &nbsp; 
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 
+&nbsp;<br><span style="font-size: 14pt; ">P2P实现的原理</span></div><div>首先先介绍一些基本概念：</div><div>&nbsp;&nbsp;&nbsp;NAT(Network
+ Address 
+Translators)，网络地址转换：网络地址转换是在IP地址日益缺乏的情况下产生的，它的主要目的就是为了能够地址重用。NAT从历史发展上分为
+两大类，基本的NAT和NAPT(Network Address/Port Translator)。</div><div>&nbsp;&nbsp;&nbsp;
+最先提出的是基本的NAT(peakflys注：刚开始其实只是路由器上的一个功能模块)，它的产生基于如下事实：一个私有网络（域）中的节点中只有很少
+的节点需要与外网连接（这是在上世纪90年代中期提出的）。那么这个子网中其实只有少数的节点需要全球唯一的IP地址，其他的节点的IP地址应该是可以重
+用的。</div><div>因此，基本的NAT实现的功能很简单，在子网内使用一个保留的IP子网段，这些IP对外是不可见的。子网内只有少数一些IP
+地址可以对应到真正全球唯一的IP地址。如果这些节点需要访问外部网络，那么基本NAT就负责将这个节点的子网内IP转化为一个全球唯一的IP然后发送出
+去。(基本的NAT会改变IP包中的原IP地址，但是不会改变IP包中的端口)</div><div>关于基本的NAT可以参看RFC 1631</div><div>另外一种NAT叫做NAPT，从名称上我们也可以看得出，NAPT不但会改变经过这个NAT设备的IP数据报的IP地址，还会改变IP数据报的TCP/UDP端口。基本NAT的设备可能我们见的不多（基本已经淘汰了），NAPT才是我们真正需要关注的。看下图：<br><img src="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/p2p.JPG" alt="" border="0" height="297" width="315"><br>有
+一个私有网络10.*.*.*，Client 
+A是其中的一台计算机，这个网络的网关（一个NAT设备）的外网IP是155.99.25.11(应该还有一个内网的IP地址，比如
+10.0.0.10)。如果Client A中的某个进程（这个进程创建了一个UDP 
+Socket,这个Socket绑定1234端口）想访问外网主机18.181.0.31的1235端口，那么当数据包通过NAT时会发生什么事情呢？</div><div>首
+先NAT会改变这个数据包的原IP地址，改为155.99.25.11。接着NAT会为这个传输创建一个Session（Session是一个抽象的概
+念，如果是TCP，也许Session是由一个SYN包开始，以一个FIN包结束。而UDP呢，以这个IP的这个端口的第一个UDP开始，结束呢，呵呵，
+也许是几分钟，也许是几小时，这要看具体的实现了）并且给这个Session分配一个端口，比如62000，然后改变这个数据包的源端口为62000。所
+以本来是</div><div>（10.0.0.1:1234-&gt;18.181.0.31:1235）的数据包到了互联网上变为了（155.99.25.11:62000-&gt;18.181.0.31:1235）。</div><div>一
+旦NAT创建了一个Session后，NAT会记住62000端口对应的是10.0.0.1的1234端口，以后从18.181.0.31发送到
+62000端口的数据会被NAT自动的转发到10.0.0.1上。（注意：这里是说18.181.0.31发送到62000端口的数据会被转发，其他的
+IP发送到这个端口的数据将被NAT抛弃）这样Client A就与Server S1建立以了一个连接。</div><div>上面的是一些基础知识，下面的才是关键的部分了。</div><div>看看下面的情况：<br><img src="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/p2p2.JPG" alt="" border="0" height="371" width="523"><br>接上面的例子，如果Client A的原来那个Socket(绑定了1234端口的那个UDP Socket)又接着向另外一个Server S2发送了一个UDP包，那么这个UDP包在通过NAT时会怎么样呢？</div><div>这
+时可能会有两种情况发生，一种是NAT再次创建一个Session，并且再次为这个Session分配一个端口号（比如：62001）。另外一种是NAT
+再次创建一个Session，但是不会新分配一个端口号，而是用原来分配的端口号62000。前一种NAT叫做Symmetric 
+NAT，后一种叫做Cone 
+NAT。如果你的NAT刚好是第一种，那么很可能会有很多P2P软件失灵。（可以庆幸的是，现在绝大多数的NAT属于后者，即Cone NAT）</div><div>peakflys注：Cone NAT具体又分为3种：</div><div>(1)全克隆( Full Cone) : NAT把所有来自相同内部IP地址和端口的请求映射到相同的外部IP地址和端口。任何一个外部主机均可通过该映射发送IP包到该内部主机。</div><div>(2)限制性克隆(Restricted Cone) : NAT把所有来自相同内部IP地址和端口的请求映射到相同的外部IP地址和端口。但是,只有当内部主机先给IP地址为X的外部主机发送IP包,该外部主机才能向该内部主机发送IP包。</div><div>(3)端口限制性克隆( Port Restricted Cone) :端口限制性克隆与限制性克隆类似,只是多了端口号的限制,即只有内部主机先向IP地址为X,端口号为P的外部主机发送1个IP包,该外部主机才能够把源端口号为P的IP包发送给该内部主机。</div><div>好了，我们看到，通过NAT,子网内的计算机向外连结是很容易的（NAT相当于透明的，子网内的和外网的计算机不用知道NAT的情况）。</div><div>但是如果外部的计算机想访问子网内的计算机就比较困难了（而这正是P2P所需要的）。</div><div>那
+么我们如果想从外部发送一个数据报给内网的计算机有什么办法呢？首先，我们必须在内网的NAT上打上一个“洞”（也就是前面我们说的在NAT上建立一个
+Session），这个洞不能由外部来打，只能由内网内的主机来打。而且这个洞是有方向的，比如从内部某台主机（比如：192.168.0.10）向外部
+的某个IP(比如：219.237.60.1)发送一个UDP包，那么就在这个内网的NAT设备上打了一个方向为219.237.60.1的“洞”，（这
+就是称为UDP Hole 
+Punching的技术）以后219.237.60.1就可以通过这个洞与内网的192.168.0.10联系了。（但是其他的IP不能利用这个洞）。</div><div><span style="font-size: 14pt; ">P2P的常用实现</span></div><div><span style="font-size: 12pt; ">一、普通的直连式P2P实现</span></div><div>通过上面的理论，实现两个内网的主机通讯就差最后一步了：那就是鸡生蛋还是蛋生鸡的问题了，两边都无法主动发出连接请求，谁也不知道谁的公网地址，那我们如何来打这个洞呢？我们需要一个中间人来联系这两个内网主机。</div><div>现在我们来看看一个P2P软件的流程，以下图为例：</div><div><img src="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/P2P_test.jpg" alt="" border="0" height="205" width="546"></div><div>首
+先，Client A登录服务器，NAT A为这次的Session分配了一个端口60000，那么Server S收到的Client 
+A的地址是202.187.45.3:60000，这就是Client A的外网地址了。同样，Client B登录Server S，NAT 
+B给此次Session分配的端口是40000，那么Server S收到的B的地址是187.34.1.56:40000。</div><div>此
+时，Client A与Client B都可以与Server S通信了。如果Client A此时想直接发送信息给Client 
+B，那么他可以从Server S那儿获得B的公网地址187.34.1.56:40000，是不是Client A向这个地址发送信息Client 
+B就能收到了呢？答案是不行，因为如果这样发送信息，NAT 
+B会将这个信息丢弃（因为这样的信息是不请自来的，为了安全，大多数NAT都会执行丢弃动作）。现在我们需要的是在NAT 
+B上打一个方向为202.187.45.3（即Client A的外网地址）的洞，那么Client 
+A发送到187.34.1.56:40000的信息,Client B就能收到了。这个打洞命令由谁来发呢？自然是Server S。</div><div>总结一下这个过程：如果Client A想向Client B发送信息，那么Client A发送命令给Server S，请求Server S命令Client B向Client A方向打洞。然后Client A就可以通过Client B的外网</div><div>地址与Client B通信了。</div><div>注
+意：以上过程只适合于Cone NAT的情况，如果是Symmetric NAT，那么当Client B向Client 
+A打洞的端口已经重新分配了，Client B将无法知道这个端口（如果Symmetric 
+NAT的端口是顺序分配的，那么我们或许可以猜测这个端口号，可是由于可能导致失败的因素太多，这种情况下一般放弃P2P 
+&nbsp;---peakflys）。</div><div><span style="font-size: 12pt; ">二、STUN方式的P2P实现</span></div><div>STUN是RFC3489规定的一种NAT穿透方式，它采用辅助的方法探测NAT的IP和端口。毫无疑问的，它对穿越早期的NAT起了巨大的作用，并且还将继续在NAT穿透中占有一席之地。</div><div>STUN
+的探测过程需要有一个公网IP的STUN 
+server，在NAT后面的UAC必须和此server配合，互相之间发送若干个UDP数据包。UDP包中包含有UAC需要了解的信息，比如NAT外网
+IP，PORT等等。UAC通过是否得到这个UDP包和包中的数据判断自己的NAT类型。</div><div>假设有如下UAC（B），NAT（A），SERVER（C），UAC的IP为IPB，NAT的IP为 IPA ，SERVER的 IP为IPC1 、IPC2。请注意，服务器C有两个IP，后面你会理解为什么需要两个IP。</div><div>(1)NAT的探测过程</div><div>STEP1：B
+向C的IPC1的port1端口发送一个UDP包。C收到这个包后，会把它收到包的源IP和port写到UDP包中，然后把此包通过IP1C和port1
+发还给B。这个IP和port也就是NAT的外网IP和port，也就是说你在STEP1中就得到了NAT的外网IP。</div><div>熟悉NAT
+工作原理的应该都知道，C返回给B的这个UDP包B一定收到。如果在你的应用中，向一个STUN服务器发送数据包后，你没有收到STUN的任何回应包，那
+只有两种可能：1、STUN服务器不存在，或者你弄错了port。2、你的NAT设备拒绝一切UDP包从外部向内部通过，如果排除防火墙限制规则，那么这
+样的NAT设备如果存在，那肯定是坏了„„</div><div>当B收到此UDP后，把此UDP中的IP和自己的IP做比较，如果是一样的，就说明自己是在公网，下步NAT将去探测防火墙类型，就不多说了(下面有图)。如果不一样，说明有NAT的存在，系统进行STEP2的操作。</div><div>STEP2：B向C的IPC1发送一个UDP包，请求C通过另外一个IPC2和PORT（不同与SETP1的IP1）向B返回一个UDP数据包（现在知道为什么C要有两个IP了吧，为了检测cone NAT的类型）。</div><div>我
+们来分析一下，如果B收到了这个数据包，那说明什么？说明NAT来着不拒，不对数据包进行任何过滤，这也就是STUN标准中的full cone 
+NAT。遗憾的是，full cone nat太少了，这也意味着你能收到这个数据包的可能性不大。如果没收到，那么系统进行STEP3的操作。</div><div>STEP3：B向C的IPC2的port2发送一个数据包，C收到数据包后，把它收到包的源IP和port写到UDP包中，然后通过自己的IPC2和port2把此包发还给B。</div><div>和step1一样，B肯定能收到这个回应UDP包。此包中的port是我们最关心的数据，下面我们来分析：</div><div>如
+果这个port和step1中的port一样，那么可以肯定这个NAT是个CONE 
+NAT，否则是对称NAT。道理很简单：根据对称NAT的规则，当目的地址的IP和port有任何一个改变，那么NAT都会重新分配一个port使用，而
+在step3中，和step1对应，我们改变了IP和port。因此，如果是对称NAT,那这两个port肯定是不同的。</div><div>如果在你的应用中，到此步的时候PORT是不同的，那就只能放弃P2P了，原因同上面实现中的一样。如果不同，那么只剩下了restrict cone 和port restrict cone。系统用step4探测是是那一种。</div><div>STEP4：B向C的IP2的一个端口PD发送一个数据请求包，要求C用IP2和不同于PD的port返回一个数据包给B。</div><div>我们来分析结果：如果B收到了，那也就意味着只要IP相同，即使port不同，NAT也允许UDP包通过。显然这是restrict cone NAT。如果没收到，没别的好说，port restrict NAT.</div><div>协议实现的算法运行图如下：<br><img src="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/STUN.JPG" alt="" border="0" height="661" width="640"></div><div>一旦路经到达红色节点时，UDP的沟通是没有可能性的(peakflys注：准备来说除了包被防火墙blocked之外，其他情况也是有可能建立P2P的，只是代价太大，一般放弃)。一旦通过黄色或是绿色的节点，就有连接的可能。</div><div>最终通过STUN服务器得到自己的NAT类型和公网IP、Port，以后建立P2P时就非常容易了</div><div>peakflys注：Libjingle正是通过ICE&amp;STUN方式，建立的P2P连接。关于libjingle的介绍，待续……<br><br>参考资料：<br>1、维基百科之STUN<br>2、http://midcom-p2p.sourceforge.net/draft-ford-midcom-p2p-01.txt（shootingstars）</div>
+		<p class="postfoot">
+			posted on 2013-01-25 15:43 <a href="http://www.cppblog.com/peakflys/">peakflys</a> 阅读(6397) <a href="#Post">评论(3)</a> &nbsp;<a href="http://www.cppblog.com/peakflys/admin/EditPosts.aspx?postid=197562">编辑</a>&nbsp;<a href="http://www.cppblog.com/peakflys/AddToFavorite.aspx?id=197562">收藏</a> <a href="http://www.cppblog.com/peakflys/services/trackbacks/197562.aspx">引用</a>  所属分类: <a href="http://www.cppblog.com/peakflys/category/20361.html">P2P</a> 
+		</p>
+	</div>
+	<img src="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/197562.jpg" height="1" width="1">
+	
+<!--
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+xmlns:dc="http://purl.org/dc/elements/1.1/"
+xmlns:trackback="http://madskills.com/public/xml/rss/module/trackback/">
+<rdf:Description
+rdf:about="http://www.cppblog.com/peakflys/archive/2013/01/25/197562.html"
+dc:identifier="http://www.cppblog.com/peakflys/archive/2013/01/25/197562.html"
+dc:title="P2P的原理和常见的实现方式(为libjingle开路)"
+trackback:ping="http://www.cppblog.com/peakflys/services/trackbacks/197562.aspx" />
+</rdf:RDF>
+-->
+
+	<script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('AjaxHolder$scriptmanager1', document.getElementById('Form1'));
+Sys.WebForms.PageRequestManager.getInstance()._updateControls(['tAjaxHolder$UpdatePanel1'], [], [], 90);
+//]]>
+</script>
+
+<div id="AjaxHolder_UpdatePanel1">
+	    
+    <a name="pagedcomment"></a>
+<a name="评论">
+</a><div id="comments"><a name="评论">
+<h3>评论</h3>
+	
+	
+			</a><h4><a name="评论">
+				</a><a title="permalink: re: P2P的原理和常见的实现方式(为libjingle开路)" href="http://www.cppblog.com/peakflys/archive/2013/01/25/197562.html#200298">#</a>&nbsp;<a name="200298"></a>re: P2P的原理和常见的实现方式(为libjingle开路)
+					<span>
+						2013-05-15 21:04
+					</span>
+				<a id="AjaxHolder_Comments_CommentList_ctl00_NameLink" href="http://blog.csdn.net/Melody_lu123" target="_blank">lail3344</a>
+			</h4>
+			<p>
+				写的浅显易懂，谢谢博主&nbsp;&nbsp;<a onclick='return SetReplyAuhor("lail3344")' href="http://www.cppblog.com/peakflys/archive/2013/01/25/197562.html#post">回复</a>&nbsp;&nbsp;<a title="查看该作者发表过的评论" href="http://www.cppblog.com/comment?author=lail3344" target="_blank">更多评论</a>
+				<a id="AjaxHolder_Comments_CommentList_ctl00_DeleteLink" href="javascript:__doPostBack('AjaxHolder$Comments$CommentList$ctl00$DeleteLink','')"></a>&nbsp;&nbsp;<a id="AjaxHolder_Comments_CommentList_ctl00_EditLink"></a>
+			</p>
+		
+			<h4>
+				<a title="permalink: re: P2P的原理和常见的实现方式(为libjingle开路)" href="http://www.cppblog.com/peakflys/archive/2013/01/25/197562.html#204661">#</a>&nbsp;<a name="204661"></a>re: P2P的原理和常见的实现方式(为libjingle开路)
+					<span>
+						2013-12-08 22:24
+					</span>
+				<a id="AjaxHolder_Comments_CommentList_ctl01_NameLink" target="_blank">istep</a>
+			</h4>
+			<p>
+				学习了。&nbsp;&nbsp;<a onclick='return SetReplyAuhor("istep")' href="http://www.cppblog.com/peakflys/archive/2013/01/25/197562.html#post">回复</a>&nbsp;&nbsp;<a title="查看该作者发表过的评论" href="http://www.cppblog.com/comment?author=istep" target="_blank">更多评论</a>
+				<a id="AjaxHolder_Comments_CommentList_ctl01_DeleteLink" href="javascript:__doPostBack('AjaxHolder$Comments$CommentList$ctl01$DeleteLink','')"></a>&nbsp;&nbsp;<a id="AjaxHolder_Comments_CommentList_ctl01_EditLink"></a>
+			</p>
+		
+			<h4>
+				<a title="permalink: re: P2P的原理和常见的实现方式(为libjingle开路)" href="http://www.cppblog.com/peakflys/archive/2013/01/25/197562.html#205647">#</a>&nbsp;<a name="205647"></a>re: P2P的原理和常见的实现方式(为libjingle开路)<a name="Post"></a>
+					<span>
+						2014-02-06 19:31
+					</span>
+				<a id="AjaxHolder_Comments_CommentList_ctl02_NameLink" href="http://blog.wencan.org/" target="_blank">wencan</a>
+			</h4>
+			<p>
+				Cone不是克隆，是圆锥&nbsp;&nbsp;<a onclick='return SetReplyAuhor("wencan")' href="http://www.cppblog.com/peakflys/archive/2013/01/25/197562.html#post">回复</a>&nbsp;&nbsp;<a title="查看该作者发表过的评论" href="http://www.cppblog.com/comment?author=wencan" target="_blank">更多评论</a>
+				<a id="AjaxHolder_Comments_CommentList_ctl02_DeleteLink" href="javascript:__doPostBack('AjaxHolder$Comments$CommentList$ctl02$DeleteLink','')"></a>&nbsp;&nbsp;<a id="AjaxHolder_Comments_CommentList_ctl02_EditLink"></a>
+			</p>
+		
+</div><div id="AjaxHolder_Comments_divRefreshComments" style="text-align:right;margin-right:10px;margin-bottom:5px;font-size:12px;"><a id="AjaxHolder_Comments_refreshList" href="javascript:__doPostBack('AjaxHolder$Comments$refreshList','')">刷新评论列表</a></div>
+<style>
+td { font-size: 12px }
+.commentTextBox 
+{ 
+    font-family : Verdana; 
+    font-size: 13px;
+ }
+</style>
+<!--Beging Temp Save-->
+<style>.userData { BEHAVIOR: url(#default#userdata) }
+	</style>
+<div class="userData" id="CommentsPersistDiv"></div>
+<script type="text/javascript">
+function pageLoad()
+{
+    Sys.WebForms.PageRequestManager.getInstance().add_initializeRequest(handleInitializeRequest);
+    //Sys.WebForms.PageRequestManager.getInstance().add_endRequest(handleEndRequest);
+}
+
+function handleInitializeRequest(sender, args)
+{
+    var prm = Sys.WebForms.PageRequestManager.getInstance();
+    var eid = args.get_postBackElement().id;
+    if (eid.indexOf("DeleteLink")>0) 
+    {
+       args.get_postBackElement().innerHTML = "<font color='red'>正在删除...</font>";         
+    }    
+    if (eid.indexOf("btnSubmit")>0) 
+    {
+       document.getElementById("AjaxHolder_PostComment_ltSubmitMsg").innerHTML="正在提交...";
+       document.getElementById("AjaxHolder_PostComment_btnSubmit").disabled = true;
+       
+    }    
+   
+}	
+
+function TempSave(ElementID)
+{
+	try
+	{
+	CommentsPersistDiv.setAttribute("CommentContent",document.getElementById(ElementID).value);
+	CommentsPersistDiv.save("CommentXMLStore");
+	}
+	catch(ex)
+	{
+	}
+	
+}
+function Restore(ElementID)
+{
+	CommentsPersistDiv.load("CommentXMLStore");
+	document.getElementById(ElementID).value=CommentsPersistDiv.getAttribute("CommentContent");
+}	
+			
+			
+</script>
+<!--Ene TempSave-->
+<div class="commentform">
+<span id="AjaxHolder_PostComment_ltSubmitMsg" style="color:Red;"></span>
+<br>
+<a name="Feedback"></a>
+	<table cellpadding="1" cellspacing="1" border="0">
+		<tbody><tr>			
+		<td id="AjaxHolder_PostComment_tdOnCommentForm" colspan="3">
+		<a href="http://www.cnblogs.com/alistaffing/p/true_love.html" target="_blank">阿里数据平台事业部诚聘web开发工程师</a><br>		
+		</td>
+	
+		</tr>
+		<tr>
+			<td colspan="3">
+<script type="Text/Javascript">
+try{
+  GA_googleFillSlot("cppblog_commentbox_up");
+  } catch (e) { }
+</script>
+<br> </td>
+		</tr>
+		<tr>
+			<td width="75"></td>
+			<td></td>
+			<td></td>
+		</tr>
+		<tr>
+			<td></td>
+			<td colspan="2">
+			<a href="http://www.cnblogs.com/" target="_blank">博客园</a>&nbsp;  <a href="http://q.cnblogs.com/" target="_blank">博问</a>&nbsp; <a href="http://news.cnblogs.com/" target="_blank">IT新闻</a>&nbsp; <a href="http://job.cnblogs.com/cate-cpp_programmer/" target="_blank">C++程序员招聘</a>
+			</td>
+		</tr>
+		<tr>
+			<td width="55">标题</td>
+			<td><input name="AjaxHolder$PostComment$tbTitle" value="re: P2P的原理和常见的实现方式(为libjingle开路)" id="AjaxHolder_PostComment_tbTitle" class="commenttb" style="width:320" type="text"></td>
+			<td><span id="AjaxHolder_PostComment_RequiredFieldValidator1" style="color:Red;visibility:hidden;">请输入标题</span></td>
+		</tr>
+		<tr>
+			<td>姓名</td>
+			<td><input name="AjaxHolder$PostComment$tbName" id="AjaxHolder_PostComment_tbName" class="commenttb" style="width:320" type="text"></td>
+			<td><span id="AjaxHolder_PostComment_RequiredFieldValidator2" style="color:Red;visibility:hidden;">请输入你的姓名</span></td>
+		</tr>
+		<tr>
+			<td>主页</td>
+			<td><input name="AjaxHolder$PostComment$tbUrl" id="AjaxHolder_PostComment_tbUrl" class="commenttb" style="width:320" type="text"></td>
+			<td><font face="宋体"></font></td>
+		</tr>
+		<tr>
+			<td colspan="3" align="left">
+				<table id="AjaxHolder_PostComment_tbCaptchaImage" class="CommentForm" cellpadding="0" cellspacing="0" border="0">
+		<tbody><tr>
+			<td colspan="3">
+							<span id="AjaxHolder_PostComment_Requiredfieldvalidator4" style="color:Red;display:none;">请输入验证码</span>
+							<span id="AjaxHolder_PostComment_lblImage" style="color:Red;font-weight:bold;"></span>
+						</td>
+		</tr>
+		<tr>
+			<td width="78">验证码</td>
+			<td><input name="AjaxHolder$PostComment$CodeNumberTextBox" id="AjaxHolder_PostComment_CodeNumberTextBox" type="text">*</td>
+			<td align="left">
+							<img src="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/JpegImage.jpg" id="AjaxHolder_PostComment_Img1">
+						</td>
+		</tr>
+	</tbody></table>
+	
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3">内容(提交失败后,可以通过“恢复上次提交”恢复刚刚提交的内容)
+				<span id="AjaxHolder_PostComment_RequiredFieldValidator3" style="color:Red;visibility:hidden;">请输入评论内容</span><br>
+				<textarea name="AjaxHolder$PostComment$tbComment" rows="10" cols="50" id="AjaxHolder_PostComment_tbComment" class="commentTextBox" onkeydown="ctlent(event,'AjaxHolder_PostComment_tbComment')" style="Width:480;Height:220"></textarea></td>
+		</tr>
+		<tr>
+			<td colspan="3">
+		<span id="AjaxHolder_PostComment_Message" style="color:Red;"></span>
+		</td>
+		</tr><tr>
+			<td colspan="3"><input id="AjaxHolder_PostComment_chkRemember" name="AjaxHolder$PostComment$chkRemember" checked="checked" tabindex="-1" type="checkbox"><label for="AjaxHolder_PostComment_chkRemember">Remember Me?</label></td>
+		</tr>
+		<tr>
+			<td height="23"><input name="AjaxHolder$PostComment$btnSubmit" value="提交" onclick="TempSave('AjaxHolder_PostComment_tbComment');WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;AjaxHolder$PostComment$btnSubmit&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))" id="AjaxHolder_PostComment_btnSubmit" type="submit">
+				</td>
+			<td colspan="2" height="23">&nbsp;
+				<a id="AjaxHolder_PostComment_lnkLogin" href="http://www.cppblog.com/login.aspx?ReturnURL=http://www.cppblog.com/peakflys/archive/2013/01/25/197562.html&amp;SourceURL=/peakflys/archive/2013/01/25/197562.html">登录</a>&nbsp;&nbsp;<a id="AjaxHolder_PostComment_linkLoginComment" onclick="if(document.getElementById('AjaxHolder_PostComment_tbComment').value != '') return confirm('未提交的评论内容将会丢失, 你真的要进入高级评论吗?');" href="http://www.cppblog.com/peakflys/archive/2013/01/25/197562.html?login=1#Post">使用高级评论</a>&nbsp;&nbsp;<a href="http://www.cppblog.com/RequireRegister.aspx">新用户注册</a>&nbsp;&nbsp;<a href="#Top">返回页首</a>&nbsp;&nbsp;<a id="AjaxHolder_PostComment_lbRestore" onclick="Restore('AjaxHolder_PostComment_tbComment'); return false;" href="http://www.cppblog.com/peakflys/archive/2013/01/25/197562.html#Post">恢复上次提交</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+				</td>
+		</tr>
+		<tr>
+			<td colspan="3">[使用Ctrl+Enter键可以直接提交]</td>
+		</tr>
+		<tr>
+		<td colspan="3">
+		<script type="text/javascript">
+		(function() {
+		var useSSL = 'https:' == document.location.protocol;
+		var src = (useSSL ? 'https:' : 'http:') +
+		'//www.googletagservices.com/tag/js/gpt.js';
+		document.write('<scr' + 'ipt src="' + src + '"></scr' + 'ipt>');
+		})();
+		</script><script src="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/gpt.js"></script>
+
+		<script type="text/javascript">
+		googletag.defineSlot('/1090369/cppblog_blogpost_bottom', [300, 250], 'div-gpt-ad-1391948236744-0').addService(googletag.pubads());
+		googletag.pubads().enableSyncRendering();
+		googletag.pubads().enableSingleRequest();
+		googletag.enableServices();
+		</script><script type="text/javascript" src="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/pubads_impl_32.js"></script>
+		
+		<!-- cppblog_blogpost_bottom -->
+		<div id="div-gpt-ad-1391948236744-0" style="width:300px; height:250px;">
+		<script type="text/javascript">
+		googletag.display('div-gpt-ad-1391948236744-0');
+		</script><script type="text/javascript" src="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/ads"></script><div id="div-gpt-ad-1391948236744-0_ad_container">
+<ins style="width: 300px; height: 250px; display: inline-table; position: relative; border: 0px none; vertical-align: bottom;"><ins style="width: 300px; height: 250px; display: block; position: relative; border: 0px none;"><iframe style="border: 0px none; position: absolute; top: 0px; left: 0px;" marginheight="0" marginwidth="0" name="google_ads_iframe_/1090369/cppblog_blogpost_bottom_0" id="google_ads_iframe_/1090369/cppblog_blogpost_bottom_0" frameborder="0" height="250" scrolling="no" width="300"></iframe></ins></ins></div>
+<script>googletag.impl.pubads.createDomIframe("div-gpt-ad-1391948236744-0_ad_container" ,"/1090369/cppblog_blogpost_bottom_0",false,undefined);</script>
+		</div>
+		</td>
+		</tr>
+		<tr>			
+		<td colspan="3">
+		
+		</td>
+		</tr>
+		<tr>
+			<td colspan="3" height="5">
+<div id="divRelativePosts">
+相关文章:
+	
+			<ul style="margin-top:0px;line-height:1.8;">
+		
+			<li style="list-style:none;">
+				<a id="AjaxHolder_PostComment_ctl07_RelativePostsList_ctl01_Hyperlink1" href="http://www.cppblog.com/peakflys/archive/2013/02/04/197709.html">Libjingle和各协议的关系</a>
+			</li>
+		
+			<li style="list-style:none;">
+				<a id="AjaxHolder_PostComment_ctl07_RelativePostsList_ctl02_Hyperlink1" href="http://www.cppblog.com/peakflys/archive/2013/01/30/197629.html">Libjingle库 综述</a>
+			</li>
+		
+			<li style="list-style:none;display:none">
+				<a id="AjaxHolder_PostComment_ctl07_RelativePostsList_ctl03_Hyperlink1" href="http://www.cppblog.com/peakflys/archive/2013/01/25/197562.html">P2P的原理和常见的实现方式(为libjingle开路)</a>
+			</li>
+		
+			</ul>
+		
+</div>
+</td>
+		</tr>
+		<tr>
+			<td colspan="3"></td>
+		</tr>
+		<tr>
+			<td colspan="3" height="1"><div id="blogsite">网站导航:
+			<a href="http://www.cnblogs.com/">博客园</a>&nbsp;&nbsp;
+			<a href="http://news.cnblogs.com/">IT新闻</a>&nbsp;&nbsp;
+			<a href="http://www.blogjava.net/">BlogJava</a>&nbsp;&nbsp;
+			<a href="http://kb.cnblogs.com/">知识库</a>&nbsp;&nbsp;
+			<a href="http://job.cnblogs.com/">程序员招聘</a>&nbsp;&nbsp;
+			
+			</div></td>
+		</tr>
+		<tr>
+			<td colspan="3">
+				
+<br>
+
+<br>
+
+</td>
+		</tr>
+	</tbody></table>	
+</div>
+<div id="AjaxHolder_PostComment_ValidationSummary1" style="color:Red;display:none;">
+
+	</div>
+
+</div>
+
+				
+				
+<p id="footer">
+	Powered by: 
+	<br>
+	
+	<a id="Footer1_Hyperlink3" name="Hyperlink1" href="http://www.cppblog.com/" style="font-family:Verdana;font-size:12px;">C++博客</a>
+	<br>
+	Copyright © peakflys
+</p>
+			</div>
+			<div id="rightmenu">
+				
+					<table id="Calendar1_entryCal" class="Cal" title="日历" style="border-width:1px;border-style:solid;border-collapse:collapse;" cellpadding="0" cellspacing="0" border="0">
+	<tbody><tr><td colspan="7" style="background-color:Silver;"><table class="CalTitle" style="width:100%;border-collapse:collapse;" cellspacing="0" border="0">
+		<tbody><tr><td class="CalNextPrev" style="width:15%;"><a href="javascript:__doPostBack('Calendar1$entryCal','V4718')" style="color:Black" title="转到上一个月">&lt;</a></td><td style="width:70%;" align="center">2013年1月</td><td class="CalNextPrev" style="width:15%;" align="right"><a href="javascript:__doPostBack('Calendar1$entryCal','V4780')" style="color:Black" title="转到下一个月">&gt;</a></td></tr>
+	</tbody></table></td></tr><tr><th class="CalDayHeader" abbr="日" scope="col" align="center">日</th><th class="CalDayHeader" abbr="一" scope="col" align="center">一</th><th class="CalDayHeader" abbr="二" scope="col" align="center">二</th><th class="CalDayHeader" abbr="三" scope="col" align="center">三</th><th class="CalDayHeader" abbr="四" scope="col" align="center">四</th><th class="CalDayHeader" abbr="五" scope="col" align="center">五</th><th class="CalDayHeader" abbr="六" scope="col" align="center">六</th></tr><tr><td class="CalOtherMonthDay" style="width:14%;" align="center">30</td><td class="CalOtherMonthDay" style="width:14%;" align="center">31</td><td style="width:14%;" align="center">1</td><td style="width:14%;" align="center">2</td><td style="width:14%;" align="center">3</td><td style="width:14%;" align="center">4</td><td class="CalWeekendDay" style="width:14%;" align="center"><a href="http://www.cppblog.com/peakflys/archive/2013/01/05.html"><u>5</u></a></td></tr><tr><td class="CalWeekendDay" style="width:14%;" align="center">6</td><td style="width:14%;" align="center">7</td><td style="width:14%;" align="center">8</td><td style="width:14%;" align="center">9</td><td style="width:14%;" align="center">10</td><td style="width:14%;" align="center">11</td><td class="CalWeekendDay" style="width:14%;" align="center">12</td></tr><tr><td class="CalWeekendDay" style="width:14%;" align="center">13</td><td style="width:14%;" align="center">14</td><td style="width:14%;" align="center">15</td><td style="width:14%;" align="center">16</td><td style="width:14%;" align="center">17</td><td style="width:14%;" align="center">18</td><td class="CalWeekendDay" style="width:14%;" align="center">19</td></tr><tr><td class="CalWeekendDay" style="width:14%;" align="center">20</td><td style="width:14%;" align="center">21</td><td style="width:14%;" align="center">22</td><td style="width:14%;" align="center">23</td><td style="width:14%;" align="center">24</td><td style="width:14%;" align="center"><a href="http://www.cppblog.com/peakflys/archive/2013/01/25.html"><u>25</u></a></td><td class="CalWeekendDay" style="width:14%;" align="center">26</td></tr><tr><td class="CalWeekendDay" style="width:14%;" align="center">27</td><td style="width:14%;" align="center">28</td><td style="width:14%;" align="center">29</td><td style="width:14%;" align="center"><a href="http://www.cppblog.com/peakflys/archive/2013/01/30.html"><u>30</u></a></td><td style="width:14%;" align="center">31</td><td class="CalOtherMonthDay" style="width:14%;" align="center">1</td><td class="CalOtherMonthDay" style="width:14%;" align="center">2</td></tr><tr><td class="CalOtherMonthDay" style="width:14%;" align="center">3</td><td class="CalOtherMonthDay" style="width:14%;" align="center">4</td><td class="CalOtherMonthDay" style="width:14%;" align="center">5</td><td class="CalOtherMonthDay" style="width:14%;" align="center">6</td><td class="CalOtherMonthDay" style="width:14%;" align="center">7</td><td class="CalOtherMonthDay" style="width:14%;" align="center">8</td><td class="CalOtherMonthDay" style="width:14%;" align="center">9</td></tr>
+</tbody></table>
+
+					
+<h3>导航</h3>
+<ul>
+			<li><a id="MyLinks1_HomeLink" href="http://www.cppblog.com/">C++博客</a></li>
+			<li><a id="MyLinks1_MyHomeLink" href="http://www.cppblog.com/peakflys/">首页</a></li>
+			<li><a id="MyLinks1_NewPostLink" href="http://www.cppblog.com/peakflys/admin/EditPosts.aspx?opt=1">新随笔</a></li>
+			<li><a id="MyLinks1_ContactLink" accesskey="9" href="http://www.cppblog.com/peakflys/contact.aspx?id=1">联系</a></li>
+			<li><a id="MyLinks1_Syndication" href="http://www.cppblog.com/peakflys/Rss.aspx">聚合</a><a id="MyLinks1_XMLLink" href="http://www.cppblog.com/peakflys/Rss.aspx"><img src="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/xml.gif" style="border-width:0px;"></a>
+			</li><li><a id="MyLinks1_Admin" href="http://www.cppblog.com/peakflys/admin/EditPosts.aspx">管理</a></li>
+</ul>
+					
+<h3>统计</h3>
+	<ul>
+		<li>随笔 - 21
+		</li><li>文章 - 10
+		</li><li>评论 - 105
+		</li><li>引用 - 0
+	</li>
+</ul>
+					
+<h3>公告</h3>
+	人不淡定的时候，就爱表现出来，敲代码如此，偶尔的灵感亦如此……
+
+					
+<h3>常用链接</h3>
+<ul>
+		<li><a id="SingleColumn1_ctl00_repeaterLinks_ctl01_lnkLinkItem" href="http://www.cppblog.com/peakflys/MyPosts.html">我的随笔</a></li>
+	
+		<li><a id="SingleColumn1_ctl00_repeaterLinks_ctl02_lnkLinkItem" href="http://www.cppblog.com/peakflys/MyComments.html">我的评论</a></li>
+	
+		<li><a id="SingleColumn1_ctl00_repeaterLinks_ctl03_lnkLinkItem" href="http://www.cppblog.com/peakflys/OtherPosts.html">我参与的随笔</a></li>
+	</ul>
+<h3>留言簿<span style="font-size:11px;font-weight:normal;">(2)</span></h3>
+<ul>
+	<li>
+		<a id="SingleColumn1__d77e62_lnkMessages" href="http://www.cppblog.com/peakflys/Contact.aspx?id=1">给我留言</a>
+	</li><li>
+		<a id="SingleColumn1__d77e62_lnkPublicMsgView" href="http://www.cppblog.com/peakflys/default.aspx?opt=msg">查看公开留言</a>
+	</li><li>
+		<a id="SingleColumn1__d77e62_lnkPrivateMsgView" href="http://www.cppblog.com/peakflys/admin/MyMessages.aspx">查看私人留言</a>
+	</li>
+</ul>
+
+		<h3>随笔分类</h3>
+		
+				<ul>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl00_LinkList_ctl01_Link" href="http://www.cppblog.com/peakflys/category/19965.html">C++(7)</a> <a id="SingleColumn1_Categories_CatList_ctl00_LinkList_ctl01_RssLink" title="Subscribe to C++(7)" href="http://www.cppblog.com/peakflys/category/19965.html/rss">(rss)</a></li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl00_LinkList_ctl02_Link" href="http://www.cppblog.com/peakflys/category/20361.html">P2P(3)</a> <a id="SingleColumn1_Categories_CatList_ctl00_LinkList_ctl02_RssLink" title="Subscribe to P2P(3)" href="http://www.cppblog.com/peakflys/category/20361.html/rss">(rss)</a></li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl00_LinkList_ctl03_Link" href="http://www.cppblog.com/peakflys/category/19967.html">操作系统(1)</a> <a id="SingleColumn1_Categories_CatList_ctl00_LinkList_ctl03_RssLink" title="Subscribe to 操作系统(1)" href="http://www.cppblog.com/peakflys/category/19967.html/rss">(rss)</a></li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl00_LinkList_ctl04_Link" href="http://www.cppblog.com/peakflys/category/19966.html">服务器(8)</a> <a id="SingleColumn1_Categories_CatList_ctl00_LinkList_ctl04_RssLink" title="Subscribe to 服务器(8)" href="http://www.cppblog.com/peakflys/category/19966.html/rss">(rss)</a></li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl00_LinkList_ctl05_Link" href="http://www.cppblog.com/peakflys/category/19968.html">数据结构(1)</a> <a id="SingleColumn1_Categories_CatList_ctl00_LinkList_ctl05_RssLink" title="Subscribe to 数据结构(1)" href="http://www.cppblog.com/peakflys/category/19968.html/rss">(rss)</a></li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl00_LinkList_ctl06_Link" href="http://www.cppblog.com/peakflys/category/19969.html">杂谈(3)</a> <a id="SingleColumn1_Categories_CatList_ctl00_LinkList_ctl06_RssLink" title="Subscribe to 杂谈(3)" href="http://www.cppblog.com/peakflys/category/19969.html/rss">(rss)</a></li>
+			
+				</ul>
+			
+	
+		<h3>随笔档案</h3>
+		
+				<ul>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl01_LinkList_ctl01_Link" href="http://www.cppblog.com/peakflys/archive/2013/12.html">2013年12月 (1)</a> </li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl01_LinkList_ctl02_Link" href="http://www.cppblog.com/peakflys/archive/2013/05.html">2013年5月 (1)</a> </li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl01_LinkList_ctl03_Link" href="http://www.cppblog.com/peakflys/archive/2013/04.html">2013年4月 (1)</a> </li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl01_LinkList_ctl04_Link" href="http://www.cppblog.com/peakflys/archive/2013/02.html">2013年2月 (2)</a> </li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl01_LinkList_ctl05_Link" href="http://www.cppblog.com/peakflys/archive/2013/01.html">2013年1月 (3)</a> </li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl01_LinkList_ctl06_Link" href="http://www.cppblog.com/peakflys/archive/2012/12.html">2012年12月 (2)</a> </li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl01_LinkList_ctl07_Link" href="http://www.cppblog.com/peakflys/archive/2012/11.html">2012年11月 (1)</a> </li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl01_LinkList_ctl08_Link" href="http://www.cppblog.com/peakflys/archive/2012/10.html">2012年10月 (2)</a> </li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl01_LinkList_ctl09_Link" href="http://www.cppblog.com/peakflys/archive/2012/09.html">2012年9月 (2)</a> </li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl01_LinkList_ctl10_Link" href="http://www.cppblog.com/peakflys/archive/2012/08.html">2012年8月 (3)</a> </li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl01_LinkList_ctl11_Link" href="http://www.cppblog.com/peakflys/archive/2012/07.html">2012年7月 (3)</a> </li>
+			
+				</ul>
+			
+	
+		<h3>文章档案</h3>
+		
+				<ul>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl02_LinkList_ctl01_Link" href="http://www.cppblog.com/peakflys/archives/2013/11.html">2013年11月 (1)</a> </li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl02_LinkList_ctl02_Link" href="http://www.cppblog.com/peakflys/archives/2013/10.html">2013年10月 (1)</a> </li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl02_LinkList_ctl03_Link" href="http://www.cppblog.com/peakflys/archives/2013/09.html">2013年9月 (1)</a> </li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl02_LinkList_ctl04_Link" href="http://www.cppblog.com/peakflys/archives/2013/06.html">2013年6月 (1)</a> </li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl02_LinkList_ctl05_Link" href="http://www.cppblog.com/peakflys/archives/2013/04.html">2013年4月 (1)</a> </li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl02_LinkList_ctl06_Link" href="http://www.cppblog.com/peakflys/archives/2013/03.html">2013年3月 (3)</a> </li>
+			
+				<li><a id="SingleColumn1_Categories_CatList_ctl02_LinkList_ctl07_Link" href="http://www.cppblog.com/peakflys/archives/2012/08.html">2012年8月 (2)</a> </li>
+			
+				</ul>
+			
+	
+
+<script language="JavaScript">
+function SearchGoogle(key,evt,site)
+		{
+			if(evt.keyCode==13 || evt.keyCode==0 || evt.type =='click')
+			{
+				key.focus();
+				var keystr = encodeURIComponent(key.value);
+				url = "http://www.google.com/search?q=";
+				url = url+keystr;
+				url += "&ie=UTF-8&oe=GB2312&hl=zh-CN&domains="+site+"&sitesearch="+site;
+				window.location=url;
+				return false;
+			}
+		}
+</script>
+<h3>搜索</h3>
+<ul>
+	<li>
+		</li><li><input style="WIDTH: 130px" name="q" id="q" onkeydown="return SearchGoogle(document.getElementById('q'),event,'www.cppblog.com/peakflys')" type="text">&nbsp;<input onclick="SearchGoogle(document.getElementById('q'),event,'www.cppblog.com/peakflys')" value="搜索" name="sa" type="button">
+	</li>
+</ul>
+
+<h3>最新评论
+	<a id="SingleColumn1__3811809_RSSHyperlink1" href="http://www.cppblog.com/peakflys/CommentsRSS.aspx"><img src="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/xml.gif" style="border-width:0px;"></a></h3>
+<div class="RecentComment">
+	
+			<ul>
+		
+			<li style="word-break:break-all">
+				<a id="SingleColumn1__3811809_CommentList_ctl01_Hyperlink1" href="http://www.cppblog.com/peakflys/archive/2014/02/06/197562.html#205647">1.&nbsp;re: P2P的原理和常见的实现方式(为libjingle开路)</a>
+			</li>
+			<li style="word-break:break-all">
+				Cone不是克隆，是圆锥
+			</li>
+			<li style="text-align:right;margin-right:4px">
+				--wencan</li>
+		
+			<li style="word-break:break-all">
+				<a id="SingleColumn1__3811809_CommentList_ctl02_Hyperlink1" href="http://www.cppblog.com/peakflys/archive/2013/12/12/199208.html#204747">2.&nbsp;re: 从一道面试题来阐释一个普遍的认知误区</a>
+			</li>
+			<li style="word-break:break-all">
+				表达式	        POD类型T	non-POD类型T<br>new T	不初始化	缺省初始化<br>new T()	     总是缺省初始化
+			</li>
+			<li style="text-align:right;margin-right:4px">
+				--挑灯看剑</li>
+		
+			<li style="word-break:break-all">
+				<a id="SingleColumn1__3811809_CommentList_ctl03_Hyperlink1" href="http://www.cppblog.com/peakflys/archive/2013/12/12/204531.html#204743">3.&nbsp;re: 以题论道----关于虚函数的一些解读</a>
+			</li>
+			<li style="word-break:break-all">
+				评论内容较长,点击标题查看
+			</li>
+			<li style="text-align:right;margin-right:4px">
+				--Hacksign</li>
+		
+			<li style="word-break:break-all">
+				<a id="SingleColumn1__3811809_CommentList_ctl04_Hyperlink1" href="http://www.cppblog.com/peakflys/archive/2013/12/08/197562.html#204661">4.&nbsp;re: P2P的原理和常见的实现方式(为libjingle开路)</a>
+			</li>
+			<li style="word-break:break-all">
+				学习了。
+			</li>
+			<li style="text-align:right;margin-right:4px">
+				--istep</li>
+		
+			<li style="word-break:break-all">
+				<a id="SingleColumn1__3811809_CommentList_ctl05_Hyperlink1" href="http://www.cppblog.com/peakflys/archive/2013/12/05/204531.html#204606">5.&nbsp;re: 以题论道----关于虚函数的一些解读[未登录]</a>
+			</li>
+			<li style="word-break:break-all">
+				评论内容较长,点击标题查看
+			</li>
+			<li style="text-align:right;margin-right:4px">
+				--peakflys</li>
+		
+			</ul>
+		
+</div>
+
+<h3>阅读排行榜</h3>
+<div class="RecentComment">
+	
+			<ul style="word-break:break-all">
+		
+			<li>
+				<a id="SingleColumn1__9f25b1_TopList_ctl01_Hyperlink1" href="http://www.cppblog.com/peakflys/archive/2013/01/25/197562.aspx">1.&nbsp;P2P的原理和常见的实现方式(为libjingle开路)(6397)</a>
+			</li>
+		
+			<li>
+				<a id="SingleColumn1__9f25b1_TopList_ctl02_Hyperlink1" href="http://www.cppblog.com/peakflys/archive/2013/01/30/197629.aspx">2.&nbsp;Libjingle库 综述(4811)</a>
+			</li>
+		
+			<li>
+				<a id="SingleColumn1__9f25b1_TopList_ctl03_Hyperlink1" href="http://www.cppblog.com/peakflys/archive/2013/04/08/199208.aspx">3.&nbsp;从一道面试题来阐释一个普遍的认知误区(4736)</a>
+			</li>
+		
+			<li>
+				<a id="SingleColumn1__9f25b1_TopList_ctl04_Hyperlink1" href="http://www.cppblog.com/peakflys/archive/2012/08/26/188344.aspx">4.&nbsp;论epoll的使用(3694)</a>
+			</li>
+		
+			<li>
+				<a id="SingleColumn1__9f25b1_TopList_ctl05_Hyperlink1" href="http://www.cppblog.com/peakflys/archive/2013/05/27/200350.aspx">5.&nbsp;一场虚惊——记大量心跳超时事件的排查(3472)</a>
+			</li>
+		
+			</ul>
+		
+</div>
+
+<h3>评论排行榜</h3>
+<div class="RecentComment">
+	
+			<ul style="word-break:break-all">
+		
+			<li>
+				<a id="SingleColumn1__296bc3c_TopList_ctl01_Hyperlink1" href="http://www.cppblog.com/peakflys/archive/2013/04/08/199208.aspx">1.&nbsp;从一道面试题来阐释一个普遍的认知误区(20)</a>
+			</li>
+		
+			<li>
+				<a id="SingleColumn1__296bc3c_TopList_ctl02_Hyperlink1" href="http://www.cppblog.com/peakflys/archive/2012/08/26/188344.aspx">2.&nbsp;论epoll的使用(16)</a>
+			</li>
+		
+			<li>
+				<a id="SingleColumn1__296bc3c_TopList_ctl03_Hyperlink1" href="http://www.cppblog.com/peakflys/archive/2012/12/06/195924.aspx">3.&nbsp;未来软件结构(讨论帖)(12)</a>
+			</li>
+		
+			<li>
+				<a id="SingleColumn1__296bc3c_TopList_ctl04_Hyperlink1" href="http://www.cppblog.com/peakflys/archive/2013/02/27/198088.aspx">4.&nbsp;从文本拷贝和二进制拷贝说起(9)</a>
+			</li>
+		
+			<li>
+				<a id="SingleColumn1__296bc3c_TopList_ctl05_Hyperlink1" href="http://www.cppblog.com/peakflys/archive/2013/01/05/196968.aspx">5.&nbsp;关于最优无限循环的考证(8)</a>
+			</li>
+		
+			</ul>
+		
+</div>
+
+				
+			</div>
+			
+			
+			
+			
+			 
+
+	
+    
+    
+<script type="text/javascript">
+//<![CDATA[
+var Page_ValidationSummaries =  new Array(document.getElementById("AjaxHolder_PostComment_ValidationSummary1"));
+var Page_Validators =  new Array(document.getElementById("AjaxHolder_PostComment_RequiredFieldValidator1"), document.getElementById("AjaxHolder_PostComment_RequiredFieldValidator2"), document.getElementById("AjaxHolder_PostComment_Requiredfieldvalidator4"), document.getElementById("AjaxHolder_PostComment_RequiredFieldValidator3"));
+//]]>
+</script>
+
+<script type="text/javascript">
+//<![CDATA[
+var AjaxHolder_PostComment_RequiredFieldValidator1 = document.all ? document.all["AjaxHolder_PostComment_RequiredFieldValidator1"] : document.getElementById("AjaxHolder_PostComment_RequiredFieldValidator1");
+AjaxHolder_PostComment_RequiredFieldValidator1.controltovalidate = "AjaxHolder_PostComment_tbTitle";
+AjaxHolder_PostComment_RequiredFieldValidator1.errormessage = "请输入标题";
+AjaxHolder_PostComment_RequiredFieldValidator1.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+AjaxHolder_PostComment_RequiredFieldValidator1.initialvalue = "";
+var AjaxHolder_PostComment_RequiredFieldValidator2 = document.all ? document.all["AjaxHolder_PostComment_RequiredFieldValidator2"] : document.getElementById("AjaxHolder_PostComment_RequiredFieldValidator2");
+AjaxHolder_PostComment_RequiredFieldValidator2.controltovalidate = "AjaxHolder_PostComment_tbName";
+AjaxHolder_PostComment_RequiredFieldValidator2.errormessage = "请输入你的姓名";
+AjaxHolder_PostComment_RequiredFieldValidator2.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+AjaxHolder_PostComment_RequiredFieldValidator2.initialvalue = "";
+var AjaxHolder_PostComment_Requiredfieldvalidator4 = document.all ? document.all["AjaxHolder_PostComment_Requiredfieldvalidator4"] : document.getElementById("AjaxHolder_PostComment_Requiredfieldvalidator4");
+AjaxHolder_PostComment_Requiredfieldvalidator4.controltovalidate = "AjaxHolder_PostComment_CodeNumberTextBox";
+AjaxHolder_PostComment_Requiredfieldvalidator4.errormessage = "请输入验证码";
+AjaxHolder_PostComment_Requiredfieldvalidator4.display = "Dynamic";
+AjaxHolder_PostComment_Requiredfieldvalidator4.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+AjaxHolder_PostComment_Requiredfieldvalidator4.initialvalue = "";
+var AjaxHolder_PostComment_RequiredFieldValidator3 = document.all ? document.all["AjaxHolder_PostComment_RequiredFieldValidator3"] : document.getElementById("AjaxHolder_PostComment_RequiredFieldValidator3");
+AjaxHolder_PostComment_RequiredFieldValidator3.controltovalidate = "AjaxHolder_PostComment_tbComment";
+AjaxHolder_PostComment_RequiredFieldValidator3.errormessage = "请输入评论内容";
+AjaxHolder_PostComment_RequiredFieldValidator3.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+AjaxHolder_PostComment_RequiredFieldValidator3.initialvalue = "";
+var AjaxHolder_PostComment_ValidationSummary1 = document.all ? document.all["AjaxHolder_PostComment_ValidationSummary1"] : document.getElementById("AjaxHolder_PostComment_ValidationSummary1");
+AjaxHolder_PostComment_ValidationSummary1.showmessagebox = "True";
+AjaxHolder_PostComment_ValidationSummary1.showsummary = "False";
+//]]>
+</script>
+
+
+<script type="text/javascript">
+//<![CDATA[
+
+var Page_ValidationActive = false;
+if (typeof(ValidatorOnLoad) == "function") {
+    ValidatorOnLoad();
+}
+
+function ValidatorOnSubmit() {
+    if (Page_ValidationActive) {
+        return ValidatorCommonOnSubmit();
+    }
+    else {
+        return true;
+    }
+}
+        
+document.getElementById('AjaxHolder_PostComment_ValidationSummary1').dispose = function() {
+    Array.remove(Page_ValidationSummaries, document.getElementById('AjaxHolder_PostComment_ValidationSummary1'));
+}
+Sys.Application.initialize();
+
+document.getElementById('AjaxHolder_PostComment_RequiredFieldValidator1').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('AjaxHolder_PostComment_RequiredFieldValidator1'));
+}
+
+document.getElementById('AjaxHolder_PostComment_RequiredFieldValidator2').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('AjaxHolder_PostComment_RequiredFieldValidator2'));
+}
+
+document.getElementById('AjaxHolder_PostComment_Requiredfieldvalidator4').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('AjaxHolder_PostComment_Requiredfieldvalidator4'));
+}
+
+document.getElementById('AjaxHolder_PostComment_RequiredFieldValidator3').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('AjaxHolder_PostComment_RequiredFieldValidator3'));
+}
+//]]>
+</script>
+</form>
+	<script type="text/javascript" src="P2P%E7%9A%84%E5%8E%9F%E7%90%86%E5%92%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%28%E4%B8%BAlibjingle%E5%BC%80%E8%B7%AF%29%20-%20%E9%AB%98%E8%B0%83coding%EF%BC%8C%E4%BD%8E%E8%B0%83%E5%81%9A%E4%BA%BA%20-%20C++%E5%8D%9A%E5%AE%A2_files/ShowHidden.js"></script>   
+	<script type="text/javascript">
+	  var _gaq = _gaq || [];
+	  _gaq.push(['_setAccount', 'UA-476124-5']);
+	  _gaq.push(['_trackPageview']);
+
+	  (function() {
+		var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+		ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+		var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+	  })();
+	</script>
+
+
+<iframe style="display: none; width: 0px; height: 0px;" name="google_osd_static_frame" id="google_osd_static_frame_3608986085587"></iframe></body></html>

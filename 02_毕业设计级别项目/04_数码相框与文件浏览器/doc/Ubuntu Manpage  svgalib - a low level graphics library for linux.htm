@@ -1,0 +1,947 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" dir="ltr" lang="en"><head profile="http://a9.com/-/spec/opensearch/1.1/">
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <link rel="search" type="application/opensearchdescription+xml" href="http://manpages.ubuntu.com/ubuntu-manpage-search.xml" title="Ubuntu Manpage Search">
+        <title>Ubuntu Manpage:
+
+       svgalib - a low level graphics library for linux
+</title>
+        <link rel="stylesheet" type="text/css" href="Ubuntu%20Manpage%20%20svgalib%20-%20a%20low%20level%20graphics%20library%20for%20linux_files/reset.css">
+        <link rel="stylesheet" type="text/css" href="Ubuntu%20Manpage%20%20svgalib%20-%20a%20low%20level%20graphics%20library%20for%20linux_files/styles.css">
+        <link rel="stylesheet" type="text/css" href="Ubuntu%20Manpage%20%20svgalib%20-%20a%20low%20level%20graphics%20library%20for%20linux_files/manpages.css">
+        <link rel="shortcut icon" href="http://manpages.ubuntu.com/assets/light/images/favicon.ico" type="image/x-icon">
+        <script language="JavaScript" src="Ubuntu%20Manpage%20%20svgalib%20-%20a%20low%20level%20graphics%20library%20for%20linux_files/functions.js"></script><script src="Ubuntu%20Manpage%20%20svgalib%20-%20a%20low%20level%20graphics%20library%20for%20linux_files/ga.js" type="text/javascript"></script>
+    </head>
+    <body>
+        <div id="container">
+            <div id="container-inner">
+                <div id="header">
+                    <h1 id="ubuntu-header"><a href="http://manpages.ubuntu.com/">Ubuntu manuals</a></h1>
+                </div>
+                <div id="subheader">
+                    <div id="subheader-search">
+                        <form method="get" action="/cgi-bin/search.py" id="cse-search-box">
+                            <input style="border: 1px solid rgb(126, 157, 185); padding: 2px; background: url(&quot;http://www.google.com/cse/intl/en/images/google_custom_search_watermark.gif&quot;) no-repeat scroll left center rgb(255, 255, 255);" name="q" tabindex="1" id="search-box-input" type="text">
+                            <button type="submit" name="op" id="search-box-button"><span>go</span></button>
+                            <input name="cx" value="003883529982892832976:5zl6o8w6f0s" type="hidden">
+                            <input name="cof" value="FORID:9" type="hidden">
+                            <input name="ie" value="UTF-8" type="hidden">
+                            <script type="text/javascript" src="Ubuntu%20Manpage%20%20svgalib%20-%20a%20low%20level%20graphics%20library%20for%20linux_files/brand"></script><input value="manpages.ubuntu.com/manpages/dapper/man7/svgalib.7.html" name="siteurl" type="hidden"><input value="www.google.com.hk/url?sa=t&amp;rct=j&amp;q=High%20color%20SVGA%20modes%20to%20TEXT%20svgalib&amp;source=web&amp;cd=1&amp;ved=0CCcQFjAA&amp;url=%68%74%74%70%3a%2f%2f%6d%61%6e%70%61%67%65%73%2e%75%62%75%6e%74%75%2e%63%6f%6d%2f%6d%61%6e%70%61%67%65%73%2f%64%61%70%70%65%72%2f%6d%61%6e%37%2f%73%76%67%61%6c%69%62%2e%37%2e%68%74%6d%6c&amp;ei=vYRsUsmQG8WTiQe-x4DAAg&amp;usg=AFQjCNGoNRpAGJx4kL6D8pDiLLThYxvKJw&amp;bvm=bv.55123115,d.aGc&amp;cad=rjt" name="ref" type="hidden"><input name="ss" type="hidden">
+                        </form>
+                    </div>
+                    <div class="subheader-menu">
+                        <script>navbar();</script><ul><li class="active" id="plain"><a href="http://manpages.ubuntu.com/manpages/hardy/man7/svgalib.7.html">8.04 LTS</a></li><li class="active" id="plain"><a href="http://manpages.ubuntu.com/manpages/lucid/man7/svgalib.7.html">10.04 LTS</a></li><li class="active" id="plain"><a href="http://manpages.ubuntu.com/manpages/oneiric/man7/svgalib.7.html">11.10</a></li><li class="active" id="plain"><a href="http://manpages.ubuntu.com/manpages/precise/man7/svgalib.7.html">12.04 LTS</a></li><li class="active" id="plain"><a href="http://manpages.ubuntu.com/manpages/quantal/man7/svgalib.7.html">12.10</a></li><li class="active" id="plain"><a href="http://manpages.ubuntu.com/manpages/raring/man7/svgalib.7.html">13.04</a></li><li><a href="javascript:printManpage()"><img src="Ubuntu%20Manpage%20%20svgalib%20-%20a%20low%20level%20graphics%20library%20for%20linux_files/printer.png"></a></li></ul>
+                    </div>
+                </div>
+                <div id="content" class="clearfix content-area">
+                    <div class="level-4-nav" id="toc"><ul><ul><li><a href="#contenttoc0"><b>name</b></a></li><li><a href="#contenttoc1"><b>table</b> <b>of</b> <b>contents</b></a></li><li><a href="#contenttoc2"><b>0.</b> <b>introduction</b></a></li><li><a href="#contenttoc3"><b>1.</b> <b>installation</b></a></li><li><a href="#contenttoc4"><b>2.</b> <b>how</b> <b>to</b> <b>use</b> <b>svgalib</b></a></li><li><a href="#contenttoc5"><b>3.</b> <b>description</b> <b>of</b> <b>svgalib</b> <b>functions</b></a></li><li><a href="#contenttoc6"><b>4.</b> <b>overview</b> <b>of</b> <b>supported</b> <b>svga</b> <b>chipsets</b> <b>and</b> <b>modes</b></a></li><li><a href="#contenttoc7"><b>5.</b> <b>detailed</b> <b>comments</b> <b>on</b> <b>certain</b> <b>device</b> <b>drivers</b></a></li><li><a href="#contenttoc8"><b>6.</b> <b>goals</b></a></li><li><a href="#contenttoc9"><b>7.</b> <b>references</b></a></li><li><a href="#contenttoc10"><b>8.</b> <b>known</b> <b>bugs</b></a></li><li><a href="#contenttoc11"><b>files</b></a></li><li><a href="#contenttoc12"><b>see</b> <b>also</b></a></li><li><a href="#contenttoc13"><b>author</b></a></li></ul></ul></div>
+                    <script>distroAndSection();</script><a href="http://manpages.ubuntu.com/manpages/dapper/">dapper</a> (<a href="http://manpages.ubuntu.com/manpages/dapper/man7">7</a>) <a href="http://manpages.ubuntu.com/manpages.gz/dapper/man7/svgalib.7.gz">svgalib.7.gz</a><br>
+
+Provided by: <a href="https://launchpad.net/ubuntu/dapper/+package/libsvga1">libsvga1_1.4.3-22_i386</a> <a href="https://bugs.launchpad.net/ubuntu/+source/svgalib/+filebug-advanced" title="Report a bug in the content of this documentation"><img src="Ubuntu%20Manpage%20%20svgalib%20-%20a%20low%20level%20graphics%20library%20for%20linux_files/bug.png" alt="bug" border="0"></a><br><br><pre></pre><h4 id="contenttoc0"><b>NAME</b></h4><pre>       svgalib - a low level graphics library for linux
+
+</pre><h4 id="contenttoc1"><b>TABLE</b> <b>OF</b> <b>CONTENTS</b></h4><pre>       <b>0.</b> Introduction
+       <b>1.</b> Installation
+       <b>2.</b> How to use svgalib
+       <b>3.</b> Description of svgalib functions
+       <b>4.</b> Overview of supported SVGA chipsets and modes
+       <b>5.</b> Detailed comments on certain device drivers
+       <b>6.</b> Goals
+       <b>7.</b> References (location of latest version, apps etc.)
+       <b>8.</b> Known bugs
+
+</pre><h4 id="contenttoc2"><b>0.</b> <b>INTRODUCTION</b></h4><pre>       This  is  a  low  level graphics library for Linux, originally based on
+       VGAlib 1.2 by Tommy Frandsen. VGAlib supported a number of standard VGA
+       graphics  modes,  as  well  as  Tseng  ET4000 high resolution 256-color
+       modes. As of now, support for many more chipsets has  been  added.  See
+       section <b>4</b> <b>Overview</b> <b>of</b> <b>supported</b> <b>SVGA</b> <b>chipsets</b> <b>and</b> <b>modes</b>
+
+       It  supports  transparent  virtual  console switching, that is, you can
+       switch consoles to and from  text  and  graphics  mode  consoles  using
+       alt-[function  key].  Also,  svgalib corrects most of VGAlib’s textmode
+       corruption behaviour by catching <b>SIGSEGV</b>,  <b>SIGFPE</b>,  <b>SIGILL</b>,  and  other
+       fatal  signals  and ensuring that a program is running in the currently
+       visible virtual console before setting a graphics mode.
+
+       Note right here that <b>SIGUSR1</b> and <b>SIGUSR2</b> are  used  to  manage  console
+       switching  internally  in  <b>svgalib</b>.   You  can  not  use  them  in your
+       programs. If your program needs to use one of  those  signals,  svgalib
+       can be compiled to use other signals, by editing libvga.h
+
+       This  version  includes  code to hunt for a free virtual console on its
+       own in case you are not starting the program from one (but instead over
+       a  network  or  modem  login,  from  within  <b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/screen.1.html">screen</a></b>(1) or an <b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/xterm.1.html">xterm</a></b>(1)).
+       Provided there is a free console, this succeeds if you are root  or  if
+       the  svgalib  calling  user  own  the current console. This is to avoid
+       people not using the console being able to fiddle with it.  On graceful
+       exit  the  program  returns  to  the console from which it was started.
+       Otherwise it remains in text mode at the VC which svgalib allocated  to
+       allow  you  to see any error messages. In any case, any I/O the svgalib
+       makes in text mode (after calling <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_init.3.html">vga_init</a></b>(3)) will also take place  at
+       this new console.
+
+       Alas, some games misuse their suid root priviledge and run as full root
+       process. svgalib cannot detect this and allows Joe Blow User to open  a
+       new  VC  on  the  console.  If  this  annoys  you,  <b>ROOT_VC_SHORTCUT</b> in
+       <u>Makefile.cfg</u> allows you to disable allocating a new VC for root (except
+       when he owns the current console) when you compile svgalib. This is the
+       default.
+
+       When the library is used by a program at run-time, first the chipset is
+       detected and the appropriate driver is used. This means that a graphics
+       program will work on any card that is supported by svgalib, if the mode
+       it  uses  is supported by the chipset driver for that card. The library
+       is upwardly compatible with VGAlib.
+
+       The set of drawing functions provided  by  svgalib  itself  is  limited
+       (unchanged   from   VGAlib)   and  unoptimized;  you  can  however  use
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_setpage.3.html">vga_setpage</a></b>(3) and <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getgraphmem.3.html">vga_getgraphmem</a></b>(3) (which  points  to  the  64K  VGA
+       framebuffer)  in  a  program  or  graphics  library.   A  fast external
+       framebuffer graphics library for linear and banked 1, 2, 3 and 4  bytes
+       per  pixel  modes  is  included (it also indirectly supports planar VGA
+       modes). It is documented in <b><a href="http://manpages.ubuntu.com/manpages/dapper/man7/vgagl.7.html">vgagl</a></b>(7).
+
+       One obvious application of the library is a picture viewer. Several are
+       available,  along  with animation viewers. See the <b>7.</b> <b>References</b> at the
+       end of this document.
+
+       I  have  added  a  simple  VGA  textmode   font   restoration   utility
+       (<b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/restorefont.1.html">restorefont</a></b>(1))  which  may  help  if you suffer from XFree86 textmode
+       font corruption. It can also be used to change the  textmode  font.  It
+       comes  with  some  other  textmode utilities: <b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/restoretextmode.1.html">restoretextmode</a></b>(1) (which
+       saves/restores textmode registers), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/restorepalette.1.html">restorepalette</a></b>(1), and  the  script
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/textmode.1.html">textmode</a></b>(1).   If  you  run the <b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/savetextmode.1.html">savetextmode</a></b>(1) script to save textmode
+       information to <u><a href="file:///tmp">/tmp</a></u>, you’ll be able to restore textmode by running  the
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/textmode.1.html">textmode</a></b>(1) script.
+
+</pre><h4 id="contenttoc3"><b>1.</b> <b>INSTALLATION</b></h4><pre>       Installation  is  easy in general but there are many options and things
+       you should keep in mind. This document however assumes that <b>svgalib</b>  is
+       already installed.
+
+       If  you need information on installation see <u>0-INSTALL</u> which comes with
+       the svgalib distribution.
+
+       However, even after installation of  the  library  you  might  need  to
+       configure  svgalib  using  the  file  <u>/etc/vga/libvga.config</u>.  Checkout
+       section  <b>4</b>  <b>Overview</b>  <b>of</b>  <b>supported</b>  <b>SVGA</b>  <b>chipsets</b>   <b>and</b>   <b>modes</b>   and
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man5/libvga.config.5.html">libvga.config</a></b>(5) for information.
+
+</pre><h4 id="contenttoc4"><b>2.</b> <b>HOW</b> <b>TO</b> <b>USE</b> <b>SVGALIB</b></h4><pre>       For  basic  svgalib  usage  (no  mouse,  no  raw keyboard) add <b>#include</b>
+       <b>&lt;vga.h&gt;</b> at the beginning your program.  Use <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_init.3.html">vga_init</a></b>(3) as  your  first
+       <b>svgalib</b>   call.   This   will  give  up  root  privileges  right  after
+       initialization, making setuid-root binaries relatively safe.
+
+       The function  <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getdefaultmode.3.html">vga_getdefaultmode</a></b>(3)  checks  the  environment  variable
+       <b>SVGALIB_DEFAULT_MODE</b>  for a default mode, and returns the corresponding
+       mode number. The environment string can either be a mode  number  or  a
+       mode  name as in (<b>G640x480x2</b>, <b>G640x480x16</b>, <b>G640x480x256</b> , <b>G640x480x32K</b>,
+       <b>G640x480x64K</b>,  <b>G640x480x16M</b>).   As  an  example,  to  set  the  default
+       graphics mode to 640x480, 256 colors, use:
+
+       <b>export</b> <b>SVGALIB_DEFAULT_MODE=G640x480x256</b>
+
+       on  the <b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/bash.1.html">bash</a>(1)</b> command line. If a program needs just a linear VGA/SVGA
+       resolution (as required by <b><a href="http://manpages.ubuntu.com/manpages/dapper/man7/vgagl.7.html">vgagl</a></b>(7)), only modes where <b>bytesperpixel</b> in
+       the <b>vga_modeinfo</b> structure returned by <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getmodeinfo.3.html">vga_getmodeinfo</a></b>(3) is greater or
+       equal to 1 should be accepted (this is 0 for tweaked  planar  256-color
+       VGA modes).
+
+       Use   <b>vga_setmode(</b><u>graphicsmode</u><b>)</b>   to   set   a   graphics   mode.   Use
+       <b>vga_setmode(TEXT)</b> to restore textmode before program exit.
+
+       Programs that use svgalib must <b>#include&lt;vga.h&gt;</b>; if they  also  use  the
+       external  graphics  library  <b><a href="http://manpages.ubuntu.com/manpages/dapper/man7/vgagl.7.html">vgagl</a></b>(7), you must also <b>#include&lt;vgagl.h&gt;</b>.
+       Linking must be done with <b>-lvga</b> (and <b>-lvgagl</b> before <b>-lvga</b>, if  <b><a href="http://manpages.ubuntu.com/manpages/dapper/man7/vgagl.7.html">vgagl</a></b>(7)
+       is  used).  You  can  save  binary space by removing the unused chipset
+       drivers in <u>Makefile.cfg</u> if you only use specific chipsets. However this
+       reduces  the  flexibility  of svgalib and has a significant effect only
+       when you use the static libraries. You should  better  use  the  shared
+       libraries and these will load only the really used parts anyway.
+
+       Functions  in  the  <b><a href="http://manpages.ubuntu.com/manpages/dapper/man7/vgagl.7.html">vgagl</a></b>(7)  library  have the prefix <b>gl_</b>.  Please see
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man7/vgagl.7.html">vgagl</a></b>(7) for details.
+
+       There are demos with sources available which will also help to get  you
+       started,  in  recomended  order  of  interest:  <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/vgatest.6.html">vgatest</a></b>(6), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/keytest.6.html">keytest</a></b>(6),
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/mousetest.6.html">mousetest</a></b>(6),  <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/eventtest.6.html">eventtest</a></b>(6),  <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/forktest.6.html">forktest</a></b>(6),  <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/bg_test.6.html">bg_test</a></b>(6),  <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/scrolltest.6.html">scrolltest</a></b>(6),
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/speedtest.6.html">speedtest</a></b>(6),  <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/fun.6.html">fun</a></b>(6),  <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/spin.6.html">spin</a></b>(6),  <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/testlinear.6.html">testlinear</a></b>(6), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/lineart.6.html">lineart</a></b>(6), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/testgl.6.html">testgl</a></b>(6),
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/accel.6.html">accel</a></b>(6), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/testaccel.6.html">testaccel</a></b>(6), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/plane.6.html">plane</a></b>(6), and <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/wrapdemo.6.html">wrapdemo</a></b>(6).
+
+       Debugging your programs will turn out to be rather  difficult,  because
+       the svgalib application can not restore textmode when it returns to the
+       debugger.
+
+       Happy are the users with a serial terminal, X-station, or  another  way
+       to log into the machine from network. These can use
+
+       <b>textmode</b> <b>&lt;/dev/tty</b><u>N</u>
+
+       on the console where the program runs and continue.
+
+       However,  the  <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_flip.3.html">vga_flip</a></b>(3) function allows you to switch to textmode by
+       entering a call to it blindly into  your  debugger  when  your  program
+       stops  in  graphics  mode.   <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_flip.3.html">vga_flip</a></b>(3) is not very robust though. You
+       shall not call it when svgalib is not yet initialized or in textmode.
+
+       Before continuing your program, you must then call <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_flip.3.html">vga_flip</a></b>(3) again to
+       return  to  graphics  mode.  If  the  program  will not make any screen
+       accesses or svgalib calls before it returns to the  debugger,  you  can
+       omit that, of course.
+
+       This  will  only  work if your program and the debugger run in the same
+       virtual linux console.
+
+</pre><h4 id="contenttoc5"><b>3.</b> <b>DESCRIPTION</b> <b>OF</b> <b>SVGALIB</b> <b>FUNCTIONS</b></h4><pre>       Each function has it’s own section 3 manual page. For a list  of  <b>vgagl</b>
+       functions see <b><a href="http://manpages.ubuntu.com/manpages/dapper/man7/vgagl.7.html">vgagl</a></b>(7).
+
+   <b>Initialization</b>
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_init.3.html">vga_init</a></b>(3)
+              - initialize svgalib library.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_disabledriverreport.3.html">vga_disabledriverreport</a></b>(3)
+              - makes svgalib not emit any startup messages.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_claimvideomemory.3.html">vga_claimvideomemory</a></b>(3)
+              - declare the amount of video memory used.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_safety_fork.3.html">vga_safety_fork</a></b>(3)
+              - start a parallel process to restore the console at a crash.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_setchipset.3.html">vga_setchipset</a></b>(3)
+              - force chipset.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_setchipsetandfeatures.3.html">vga_setchipsetandfeatures</a></b>(3)
+              - force chipset and optional parameters.
+
+   <b>Inquire</b> <b>hardware</b> <b>configuration</b>
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getmousetype.3.html">vga_getmousetype</a></b>(3)
+              - returns the mouse type configured.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getcurrentchipset.3.html">vga_getcurrentchipset</a></b>(3)
+              - returns the current SVGA chipset.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getmonitortype.3.html">vga_getmonitortype</a></b>(3)
+              - returns the monitor type configured.
+
+   <b>Setting</b> <b>video</b> <b>modes</b>
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_setmode.3.html">vga_setmode</a></b>(3)
+              - sets a video mode.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_setdisplaystart.3.html">vga_setdisplaystart</a></b>(3)
+              - set the display start address.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_setlogicalwidth.3.html">vga_setlogicalwidth</a></b>(3)
+              - set the logical scanline width.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_setlinearaddressing.3.html">vga_setlinearaddressing</a></b>(3)
+              - switch to linear addressing mode.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_setmodeX.3.html">vga_setmodeX</a></b>(3)
+              - try to set Mode X-like memory organization .
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_ext_set.3.html">vga_ext_set</a></b>(3)
+              - set and query several extended features.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_screenoff.3.html">vga_screenoff</a></b>(3), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_screenon.3.html">vga_screenon</a></b>(3)
+              - turn generation of the video signal on or off.
+
+   <b>Get</b> <b>video</b> <b>mode</b> <b>information</b>
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getxdim.3.html">vga_getxdim</a></b>(3), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getydim.3.html">vga_getydim</a></b>(3), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getcolors.3.html">vga_getcolors</a></b>(3)
+              - return the current screen resolution.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_white.3.html">vga_white</a></b>(3)
+              - return the color white in the current screen resolution.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getcurrentmode.3.html">vga_getcurrentmode</a></b>(3)
+              - returns the current video mode.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_hasmode.3.html">vga_hasmode</a></b>(3)
+              - returns if a video mode is supported.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getmodeinfo.3.html">vga_getmodeinfo</a></b>(3)
+              - returns pointer to mode information structure for a mode.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getdefaultmode.3.html">vga_getdefaultmode</a></b>(3)
+              - returns the default graphics mode number.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_lastmodenumber.3.html">vga_lastmodenumber</a></b>(3)
+              - returns the last video mode number.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getmodename.3.html">vga_getmodename</a></b>(3)
+              - return a name for the given video mode.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getmodenumber.3.html">vga_getmodenumber</a></b>(3)
+              - return a number for the given video mode.
+
+   <b>Drawing</b> <b>primitives</b>
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_clear.3.html">vga_clear</a></b>(3)
+              - clear the screen.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_setcolor.3.html">vga_setcolor</a></b>(3)
+              - set the current color.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_setrgbcolor.3.html">vga_setrgbcolor</a></b>(3)
+              - set the current color.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_setegacolor.3.html">vga_setegacolor</a></b>(3)
+              - set the current color.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_drawpixel.3.html">vga_drawpixel</a></b>(3)
+              - draw a pixel on the screen.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_drawscanline.3.html">vga_drawscanline</a></b>(3)
+              - draw a horizontal line of pixels.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_drawscansegment.3.html">vga_drawscansegment</a></b>(3)
+              - draw a horizontal line of pixels.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_drawline.3.html">vga_drawline</a></b>(3)
+              - draw a line on the screen.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getpixel.3.html">vga_getpixel</a></b>(3)
+              - get a pixels value from the screen.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getscansegment.3.html">vga_getscansegment</a></b>(3)
+              - get a list of consecutive pixel values.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_waitretrace.3.html">vga_waitretrace</a></b>(3)
+              - wait for vertical retrace.
+
+   <b>Basic</b> <b>(non</b> <b>raw)</b> <b>keyboard</b> <b>I/O</b>
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getch.3.html">vga_getch</a></b>(3)
+              - wait for a key.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getkey.3.html">vga_getkey</a></b>(3)
+              - read a character from the keyboard without waiting.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_waitevent.3.html">vga_waitevent</a></b>(3)
+              - wait for various I/O events.
+
+   <b>Direct</b> <b>VGA</b> <b>memory</b> <b>access</b>
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_setpage.3.html">vga_setpage</a></b>(3)
+              - set the 64K SVGA page number.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_setreadpage.3.html">vga_setreadpage</a></b>(3)
+              - set the 64K SVGA page number.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_setwritepage.3.html">vga_setwritepage</a></b>(3)
+              - set the 64K SVGA page number.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getgraphmem.3.html">vga_getgraphmem</a></b>(3)
+              - returns the address of the VGA memory.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_copytoplanar256.3.html">vga_copytoplanar256</a></b>(3)
+              - copy linear pixmap into Mode X video memory.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_copytoplanar16.3.html">vga_copytoplanar16</a></b>(3)
+              - copy linear pixmap into VGA 16 color mode video memory.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_copytoplane.3.html">vga_copytoplane</a></b>(3)
+              -  copy  linear pixmap to some planes of VGA 16 color mode video
+              memory.
+
+   <b>Manage</b> <b>color</b> <b>lookup</b> <b>tables</b>
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_setpalette.3.html">vga_setpalette</a></b>(3)
+              - set a color in the color lookup table.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getpalette.3.html">vga_getpalette</a></b>(3)
+              - get a color in the color lookup table.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_setpalvec.3.html">vga_setpalvec</a></b>(3)
+              - sets colors in the color lookup table.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_getpalvec.3.html">vga_getpalvec</a></b>(3)
+              - gets colors from the color lookup table.
+
+   <b>Mouse</b> <b>handling</b>
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_setmousesupport.3.html">vga_setmousesupport</a></b>(3)
+              - enable mouse support.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/mouse_init.3.html">mouse_init</a></b>(3), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/mouse_init_return_fd.3.html">mouse_init_return_fd</a></b>(3)
+              - specifically initialize a mouse.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/mouse_close.3.html">mouse_close</a></b>(3)
+              - explicitly close a mouse.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/mouse_update.3.html">mouse_update</a></b>(3)
+              - updates the mouse state.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/mouse_waitforupdate.3.html">mouse_waitforupdate</a></b>(3)
+              - wait for an mouse update.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/mouse_setscale.3.html">mouse_setscale</a></b>(3)
+              - sets a mouse scale factor.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/mouse_setwrap.3.html">mouse_setwrap</a></b>(3)
+              - set what happens at the mouse boundaries.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/mouse_setxrange.3.html">mouse_setxrange</a></b>(3), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/mouse_setyrange.3.html">mouse_setyrange</a></b>(3)
+              - define the boundaries for the mouse cursor.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/mouse_getx.3.html">mouse_getx</a></b>(3), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/mouse_gety.3.html">mouse_gety</a></b>(3), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/mouse_getbutton.3.html">mouse_getbutton</a></b>(3)
+              - query the mouse state.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/mouse_setposition.3.html">mouse_setposition</a></b>(3)
+              - set the current mouse position.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/mouse_getposition_6d.3.html">mouse_getposition_6d</a></b>(3), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/mouse_setposition_6d.3.html">mouse_setposition_6d</a></b>(3), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/mouse_setrange_6d.3.html">mouse_setrange_6d</a></b>(3)
+              - provide an interface to 3d mice.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/mouse_seteventhandler.3.html">mouse_seteventhandler</a></b>(3), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/mouse_setdefaulteventhandler.3.html">mouse_setdefaulteventhandler</a></b>(3)
+              - set a mouse event handler.
+
+   <b>Raw</b> <b>keyboard</b> <b>handling</b>
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/keyboard_init.3.html">keyboard_init</a></b>(3), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/keyboard_init_return_fd.3.html">keyboard_init_return_fd</a></b>(3)
+              - initialize the keyboard to raw mode.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/keyboard_close.3.html">keyboard_close</a></b>(3)
+              - return the keyboard to normal operation from raw mode.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/keyboard_update.3.html">keyboard_update</a></b>(3), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/keyboard_waitforupdate.3.html">keyboard_waitforupdate</a></b>(3)
+              - process raw keyboard events.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/keyboard_translatekeys.3.html">keyboard_translatekeys</a></b>(3)
+              - modify scancode mappings in raw keyboard mode.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/keyboard_keypressed.3.html">keyboard_keypressed</a></b>(3)
+              - check if a key is pressed when in raw keyboard mode.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/keyboard_getstate.3.html">keyboard_getstate</a></b>(3)
+              - get a pointer to a buffer holding the state of all keys in raw
+              keyboard mode.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/keyboard_clearstate.3.html">keyboard_clearstate</a></b>(3)
+              - reset the state of all keys when in raw keyboard mode.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/keyboard_seteventhandler.3.html">keyboard_seteventhandler</a></b>(3), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/keyboard_setdefaulteventhandler.3.html">keyboard_setdefaulteventhandler</a></b>(3)
+              - define an event handler for keyboard events in raw mode.
+
+   <b>Joystick</b> <b>handling</b>
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/joystick_init.3.html">joystick_init</a></b>(3)
+              - initialize and calibrate joysticks.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/joystick_close.3.html">joystick_close</a></b>(3)
+              - close a joystick device.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/joystick_update.3.html">joystick_update</a></b>(3)
+              - query and process joystick state changes.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/joystick_sethandler.3.html">joystick_sethandler</a></b>(3), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/joystick_setdefaulthandler.3.html">joystick_setdefaulthandler</a></b>(3)
+              - define own joystick even handler.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/joystick_getnumaxes.3.html">joystick_getnumaxes</a></b>(3), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/joystick_getnumbuttons.3.html">joystick_getnumbuttons</a></b>(3)
+              - query the capabilities of a joystick.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/joystick_getaxis.3.html">joystick_getaxis</a></b>(3), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/joystick_getbutton.3.html">joystick_getbutton</a></b>(3)
+              - query the state of a joystick.
+       <b>joystick_button1|2|3|<a href="http://manpages.ubuntu.com/manpages/dapper/man3/4.3.html">4</a></b>(3),  <b>joystick_getb1|2|3|<a href="http://manpages.ubuntu.com/manpages/dapper/man3/4.3.html">4</a></b>(3), <b>joystick_x|y|<a href="http://manpages.ubuntu.com/manpages/dapper/man3/z.3.html">z</a></b>(3),
+       <b>joystick_getx|y|<a href="http://manpages.ubuntu.com/manpages/dapper/man3/z.3.html">z</a></b>(3)
+              - convenience macros to query the joystick position.
+
+   <b>Accelerator</b> <b>interface</b> <b>(new</b> <b>style)</b>
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_accel.3.html">vga_accel</a></b>(3)
+              - calls the graphics accelerator.
+
+   <b>Accelerator</b> <b>interface</b> <b>(old</b> <b>style)</b>
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_bitblt.3.html">vga_bitblt</a></b>(3)
+              - copy pixmap on screen using an accelerator.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_fillblt.3.html">vga_fillblt</a></b>(3)
+              - fill rectangular area in video memory with a single color.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_hlinelistblt.3.html">vga_hlinelistblt</a></b>(3)
+              - draw horizontal scan lines.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_imageblt.3.html">vga_imageblt</a></b>(3)
+              -  copy a rectangular pixmap from system memory to video memory.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_blitwait.3.html">vga_blitwait</a></b>(3)
+              - wait for any accelerator operation to finish.
+
+   <b>Controlling</b> <b>VC</b> <b>switches</b>
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_lockvc.3.html">vga_lockvc</a></b>(3)
+              - disables virtual console switching for safety.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_unlockvc.3.html">vga_unlockvc</a></b>(3)
+              - re-enables virtual console switching.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_oktowrite.3.html">vga_oktowrite</a></b>(3)
+              - indicates whether the program has direct access to the SVGA.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_runinbackground.3.html">vga_runinbackground</a></b>(3)
+              - enable running of the program while there is no VGA access.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_runinbackground_version.3.html">vga_runinbackground_version</a></b>(3)
+              - returns the version of the current background support.
+
+   <b>Debugging</b> <b>aids</b>
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_dumpregs.3.html">vga_dumpregs</a></b>(3)
+              - dump the contents of the SVGA registers.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_gettextfont.3.html">vga_gettextfont</a></b>(3), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_puttextfont.3.html">vga_puttextfont</a></b>(3)
+              - get/set the font used in text mode.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_gettextmoderegs.3.html">vga_gettextmoderegs</a></b>(3), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_settextmoderegs.3.html">vga_settextmoderegs</a></b>(3)
+              - get/set the vga state used in text mode.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_flip.3.html">vga_flip</a></b>(3)
+              - toggle between text and graphics mode.
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_setflipchar.3.html">vga_setflipchar</a></b>(3)
+              - set the character causing a vga_flip().
+
+</pre><h4 id="contenttoc6"><b>4.</b> <b>OVERVIEW</b> <b>OF</b> <b>SUPPORTED</b> <b>SVGA</b> <b>CHIPSETS</b> <b>AND</b> <b>MODES</b></h4><pre>   <b>VGA</b> <b>and</b> <b>compatibles</b>
+       320x200x256, and the series of 16-color  and  non-standard  planar  256
+       color modes supported by VGAlib, as well as 720x348x2.
+
+   <b>ALI2301</b>
+       Supports 640x480x256, 800x600x256, 1024x768x256 SVGA modes
+
+   <b>AT3D</b> <b>(AT25)</b>
+       Also  known  as Promotion at25. Popular as the 2D part of a voodoo rush
+       card. As of this writing there are  a  few  known  problems  with  this
+       driver. Read below.
+
+   <b>ARK</b> <b>Logic</b> <b>ARK1000PV/2000PV</b>
+       Full  support,  limited RAMDAC support. Only ARK1000PV tested. Supports
+       Clocks and Ramdac lines in config file.
+
+   <b>ATI</b> <b>SVGA</b> <b>(VGA</b> <b>Wonder</b> <b>and</b> <b>friends)</b>
+       This is no real driver. I do not support any  new  modes.   However  it
+       saves  additional card setup and thus allows use of the plain VGA modes
+       even when you are using non standard text  modes.  It  is  possible  to
+       enforce use of this driver even on ATI Mach32 but not very useful.
+
+   <b>ATI</b> <b>Mach32</b>
+       The  driver  by  Michael Weller supports all ATI BIOS-defined modes and
+       more... It hits the best out of your card.  Some  modes  may  not  have
+       nice  default timings but it uses the ATI’s EEPROM for custom config or
+       allows to specify modes in <b><a href="http://manpages.ubuntu.com/manpages/dapper/man5/libvga.config.5.html">libvga.config</a></b>(5).  Some problems  may  occur
+       with  quite  some  third  party  cards  (usually on board) Mach32 based
+       controllers as they do  not  completely  conform  to  the  Mach32  data
+       sheets.  Check out <b><a href="http://manpages.ubuntu.com/manpages/dapper/man7/svgalib.mach32.7.html">svgalib.mach32</a></b>(7) (and <b><a href="http://manpages.ubuntu.com/manpages/dapper/man5/libvga.config.5.html">libvga.config</a></b>(5)).
+
+   <b>ATI</b> <b>Mach64</b> <b>(rage)</b>
+       A driver for ATi Mach64 based cards with internal DAC.
+
+   <b>Chips</b>  <b>and</b>  <b>Technologies</b>  <b>chipsets</b>  <b>65525,</b>  <b>65535,</b> <b>65546,</b> <b>65548,</b> <b>65550,</b> <b>and</b>
+       <b>65554</b> <b>(usually</b> <b>in</b> <b>laptops).</b>
+       This server was written using the SVGALIB patch from Sergio and  Angelo
+       Masci as a starting point. This version of the code resembled the XFree
+       server code that was used up to XFree 3.1.2. As such it  was  incapable
+       of  programming  the  clocks,  using linear addressing, Hi-Color, True-
+       Color modes or the hardware acceleration. All of  these  features  have
+       since  been  added  to  the  code.   The  64200  and  64300  chips  are
+       unsupported, however these chips are very similar to  the  6554x  chips
+       which are supported.
+
+   <b>Cirrus</b> <b>Logic</b> <b>GD542x/3x</b>
+       All  the  modes, including 256 color, 32K/64K color, 16M color (3 bytes
+       per pixel) and  32-bit  pixel  16M  color  modes  (5434).  Some  bitblt
+       functions  are supported.  The driver doesn’t work with mode dumps, but
+       uses a SVGA abstraction with mode timings like the X drivers.
+
+   <b>Genoa(?)</b> <b>GVGA6400</b> <b>cards.</b>
+       Supported.
+
+   <b>Hercules</b> <b>Stingray</b> <b>64/Video</b>
+       Is supported as an ARK2000PV
+
+   <b>NV3</b> <b>driver</b> <b>for</b> <b>the</b> <b>Riva128.</b>
+       This driver was written by Matan Ziv-Av and is derived from the XFree86
+       driver by David J. Mckay. It lacks 24bit modes (can the card do them at
+       all?), acceleration support and pageflipping in threeDKit is broken.
+
+   <b>Oak</b> <b>Technologies</b> <b>OTI-037/67/77/87</b>
+       Driver by Christopher Wiles; includes 32K color modes for OTI-087.
+
+   <b>S3</b>
+       The  driver  is  not  complete,  but  should  work  on  a   number   of
+       cards/RAMDACs,  and  640x480x256  should  work  on  most card. The best
+       support is for a 801/805 with AT&amp;T20C490-compatible RAMDAC, and  S3-864
+       + SDAC.  All 256/32K/64K/16M works for them (within the bounds of video
+       memory &amp; ramdac restrictions).
+
+       The supported cards include S3 Virge and S3 Trio64 cards.
+
+       None of the acceleration function is supported yet.
+
+       The chip level code should work with the 964/868/968, but  most  likely
+       the  card  they  come  on  would  use an unsupported ramdac/clock chip.
+       Support for these chips is slowly being added.
+
+       Clocks and Ramdac lines in <b><a href="http://manpages.ubuntu.com/manpages/dapper/man5/libvga.config.5.html">libvga.config</a></b>(5) supported.
+
+       The maximum pixel clock (in MHz) of the  ramdac  can  be  set  using  a
+       <b>Dacspeed</b>  line  in  the config file. A reasonable default is assumed if
+       the <b>Dacspeed</b> line is omitted.  <b>Clocks</b> should be the same as in XFree86.
+       Supported  ramdac  IDs:  <b>Sierra32K</b>,  <b>SC15025</b>,  <b>SDAC</b>, <b>GenDAC</b>, <b>ATT20C490</b>,
+       <b>ATT20C498</b>, <b>IBMRGB52x</b>.
+
+       Example:
+       <b>Clocks</b> <b>25.175</b> <b>28.3</b> <b>40</b> <b>70</b> <b>50</b> <b>75</b> <b>36</b> <b>44.9</b> <b>0</b> <b>118</b> <b>77</b> <b>31.5</b> <b>110</b> <b>65</b> <b>72</b> <b>93.5</b>
+       <b>Ramdac</b> <b>att20c490</b>
+       <b>DacSpeed</b> <b>85</b>
+
+       Also supported, at least in combination with the SC15025/26A ramdac, is
+       the  ICD 2061A clock chip.  Since it cannot be autodetected you need to
+       define it in the config file using a <b>Clockchip</b> line. As there is no way
+       to  read  the  current settings out of the 2061, you have the option to
+       specify the frequency used when switching back to text mode  as  second
+       argument in the <b>Clockchip</b> line.
+
+       This  is  especially  required if your text mode is an 132 column mode,
+       since these modes use a clock from the  clock  chip,  while  80  column
+       modes use a fixed clock of 25 MHz.  The text mode frequency defaults to
+       40 MHz, if omitted.
+
+       Example:
+       <b>ClockChip</b> <b>icd2061a</b> <b>40.0</b>
+
+   <b>Trident</b> <b>TVGA</b> <b>8900C/9000</b> <b>(and</b> <b>possibly</b> <b>also</b> <b>8800CS/8900A/B)</b>  <b>and</b>  <b>also</b>  <b>TVGA</b>
+       <b>9440</b>
+       Derived  from  tvgalib  by  Toomas  Losin.  TVGA  9440  support  by ARK
+       &lt;<a href="mailto:ark@lhq.com">ark@lhq.com</a>, <a href="mailto:root@ark.dyn.ml.or">root@ark.dyn.ml.or</a>&gt;.
+
+       Supports 640x480x256, 800x600x256, 1024x768x256  (interlaced  and  non-
+       interlaced)  Might  be useful to add 16-color modes (for those equipped
+       with a 512K TVGA9000) for the 8900 and 9000 cards.
+
+       320x200x{32K, 64K, 16M}, 640x480x{256, 32K,  64K,  16M},  800x600x{256,
+       32K,  64K,  16M}, 1024x768x{16, 256}, 800x600x{16, 256, 32K, 64K} modes
+       are supported for the TVGA 9440.
+
+       Autodetection can be forced with a:
+
+              <b>chipset</b> <b>TVGA</b> <u>memory</u> <u>flags</u>
+
+       line in the config file.
+
+       <u>memory</u> is the amount of VGA memory in KB, <u>flags</u> is  composed  of  three
+       bits:
+
+              <b>bit2</b> <b>=</b> <b>false,</b> <b>bit1</b> <b>=</b> <b>false</b>
+                     force 8900.
+
+              <b>bit2</b> <b>=</b> <b>false,</b> <b>bit1</b> <b>=</b> <b>true</b>
+                     force 9440.
+
+              <b>bit2</b> <b>=</b> <b>true,</b> <b>bit1</b> <b>=</b> <b>false</b>
+                     force 9680.
+
+              <b>bit0</b> <b>=</b> <b>true</b>
+                     force noninterlaced.
+
+              <b>bit0</b> <b>=</b> <b>false</b>
+                     force  interlaced  which  only  matters on 8900’s with at
+                     least 1M since there is no 512K interlaced  mode  on  the
+                     8900 or any of the other cards.
+
+   <b>Tseng</b> <b>ET4000/ET4000W32(i/p)</b>
+       Derived  from  VGAlib;  not  the same register values.  ET4000 register
+       values are not compatible; see <b><a href="http://manpages.ubuntu.com/manpages/dapper/man7/svgalib.et4000.7.html">svgalib.et4000</a></b>(7).
+
+       Make sure the colors are right in hicolor  mode;  the  vgatest  program
+       should draw the same color bars for 256 and hicolor modes (the DAC type
+       is defined at compilation  in  <u>et4000.regs</u>  or  the  dynamic  registers
+       file).   ET4000/W32  based cards usually have an AT&amp;T or Sierra 15025/6
+       DAC. With recent W32p based cards, you might have some  luck  with  the
+       AT&amp;T  DAC  type.   If the high resolution modes don’t work, you can try
+       dumping the registers in DOS using the program in the <u>et4000/</u> directory
+       and putting them in a file (<u>/etc/vga/libvga.et4000</u> is parsed at runtime
+       if  <b>DYNAMIC</b>  is  defined  in  <u>Makefile.cfg</u>  at  compilation  (this   is
+       default)).
+
+       Supported    modes    are   640x480x256,   800x600x256,   1024x768x256,
+       640x480x32K, 800x600x32K, 640x480x16M, etc.
+
+       Reports of ET4000/W32i/p functionality are welcome.
+
+       There may be a problem  with  the  way  the  hicolor  DAC  register  is
+       handled;  dumped  registers may use one of two timing methods, with the
+       value written to the register for a particular DAC for a  hicolor  mode
+       (in  vgahico.c)  being  correct for just one of the these methods. As a
+       consequence some dumped resolutions may work while others don’t.
+
+   <b>Tseng</b> <b>ET6000</b>
+       Most modes of which the card is capable are supported.  The 8 15 16  24
+       and 32 bit modes are supported.
+
+       The  ET6000 has a built in DAC and there is no problem coming from that
+       area. The ET6000 is capable  of  acceleration,  but  this  as  well  as
+       sprites are not yet implemented in the driver.
+
+       The  driver now uses modelines in libvga.config for user defined modes.
+       It is sometimes useful to add a modeline for a  resolution  which  does
+       not display well.  For example, the G400x600 is too far to the right of
+       the screen using standard modes.  This is  corrected  by  including  in
+       <b>libvga.config</b> the line
+
+       Modeline "400x600@72"  25.000 400  440  488  520   600  639  644  666
+
+       More examples are given below.
+
+       This driver was provided by Don Secrest.
+
+   <b>VESA</b>
+       Please  read  README.vesa  and  README.lrmi  in doc subdirectory of the
+       standard distribution.
+
+       Go figure! I turned off autodetection in the release, as a broken  bios
+       will  be  called  too, maybe crashing the machine. Enforce <b>VESA</b> mode by
+       putting a <b>chipset</b> <b>VESA</b> in the end of your <u><a href="http://manpages.ubuntu.com/manpages/dapper/man5/libvga.config.5.html">libvga.config</a></u>(5).
+
+       Note that it will leave protected mode and call the cards bios  opening
+       the door to many hazards.
+
+</pre><h4 id="contenttoc7"><b>5.</b> <b>DETAILED</b> <b>COMMENTS</b> <b>ON</b> <b>CERTAIN</b> <b>DEVICE</b> <b>DRIVERS</b></h4><pre>       This  section  contains  detailed information by the authors on certain
+       chipsets.
+
+   <b>AT3D</b> <b>(AT25)</b>
+       Also known as Promotion at25. Popular as the 2D part of a  voodoo  rush
+       card.
+
+       I  have written a driver for this chipset, based on the XF86 driver for
+       this chipset.
+
+       The programs that work with this driver include all the programs in the
+       demos directory, zgv and dvisvga (tmview).
+
+       I believe it should be easy to make it work on AT24, AT6422.
+
+   <b>ATI</b> <b>Mach32</b>
+       Please see <b><a href="http://manpages.ubuntu.com/manpages/dapper/man7/svgalib.mach32.7.html">svgalib.mach32</a></b>(7).
+
+   <b>ATI</b> <b>Mach64</b>
+       The  rage.c  driver works only on mach64 based cards with internal DAC.
+       The driver might misdetect the base frequency the card uses, so if when
+       setting  any svgalib modes the screen blanks, or complains about out of
+       bound freqencies, or the display  is  unsynced,  then  try  adding  the
+       option <b>RageDoubleClock</b> to the config file.
+
+   <b>Chips</b>  <b>and</b>  <b>Technologies</b>  <b>chipsets</b>  <b>65525,</b>  <b>65535,</b> <b>65546,</b> <b>65548,</b> <b>65550,</b> <b>and</b>
+       <b>65554</b> <b>(usually</b> <b>in</b> <b>laptops).</b>
+       Please see <b><a href="http://manpages.ubuntu.com/manpages/dapper/man7/svgalib.chips.7.html">svgalib.chips</a></b>(7).
+
+   <b>Tseng</b> <b>ET4000/ET4000W32(i/p)</b>
+       Please see <b><a href="http://manpages.ubuntu.com/manpages/dapper/man7/svgalib.et4000.7.html">svgalib.et4000</a></b>(7).
+
+   <b>Tseng</b> <b>ET6000</b>
+       I have only 2 Mbytes of memory on my ET6000 card, so I am not  able  to
+       get  all  possible modes running. I haven’t even tried to do all of the
+       modes which I am capable of doing, but I am confident that I can manage
+       more  modes  when  I have time. I have enough modes working to make the
+       card useful, so I felt it was worth while to add the driver to  svgalib
+       now.
+
+       Linear  graphics  is  working  on  this  card,  both  with  and without
+       BACKGROUND enabled, and vga_runinbackground works.
+
+       I decided it was best to quit working on more  modes  and  try  to  get
+       acceleration and sprites working.
+
+       My  et6000  card is on a PCI bus.  The card will run on a vesa bus, but
+       since I don’t have one on  my  machine  I  couldn’t  develop  vesa  bus
+       handling.  I quit if the bus is a vesa bus.
+
+       I  check for an et6000 card, which can be unequivocally identified. The
+       et4000 driver does not properly identify et4000 cards.  It  thinks  the
+       et6000 card is an et4000, but can only run it in vga modes.
+
+       I have found the following four modelines to be useful in <b>libvga.config</b>
+       or in <b><a href="file:///%7E/.svgalibrc">~/.svgalibrc</a></b> for proper display of some modes.
+
+       Modeline "512x384@79" 25.175 512 560 592 640  384 428 436 494
+       Modeline  "400x300@72"  25.000  400  456  472  520   300  319  332  350
+       DOUBLESCAN
+       Modeline "512x480@71" 25.175 512 584 600 656  480 500 510 550
+       Modeline "400x600@72" 25.000 400 440 488 520  600 639 644 666
+
+       Don Secrest &lt;<a href="mailto:secrest@uiuc.edu">secrest@uiuc.edu</a>&gt; Aug 21, 1999
+
+   <b>Oak</b> <b>Technologies</b> <b>OTI-037/67/77/87</b>
+       First  a  few  comments  of  me  (Michael  Weller &lt;<a href="mailto:eowmob@exp-math.uni">eowmob@exp-math.uni</a>-
+       essen.de&gt;):
+
+       As of this writing (1.2.8) fixes were made to the oak driver  by  Frodo
+       Looijaard  &lt;<a href="mailto:frodol@dds.nl">frodol@dds.nl</a>&gt;  to  reenable OTI-067 support. It is unknown
+       right now if they might have broken OTI-087 support. The author of  the
+       ’87  support  Christopher  Wiles  &lt;<a href="mailto:wileyc@moscow.com">wileyc@moscow.com</a>&gt; owns no longer an
+       OTI-087 card and can thus  no  longer  give  optimal  support  to  this
+       driver.  Thus  you  might  be  better  off  contacting  me or Frodo for
+       questions. If you  are  a  knowledgable  OTI-087  user  and  experience
+       problems  you  are  welcome  to provide fixes.  No user of a OTI-087 is
+       currently known to me, so if you are able  to  fix  problems  with  the
+       driver please do so (and contact me) as noone else can.
+
+       Michael.
+
+       Now back to the original Oak information:
+
+       The original OTI driver, which supported the OTI-067/77 at 640x480x256,
+       has been augmented with the following features:
+
+       <b>1)</b>     Supported resolutions/colors have been expanded to  640x480x32K,
+              800x600x256/32K, 1024x768x256, and 1280x1024x16.
+
+       <b>2)</b>     The  OTI-087  (all  variants) is now supported.  Video memory is
+              correctly recognized.
+
+       The driver  as  it  exists  now  is  somewhat  schizoid.   As  the  ’87
+       incorporates  a completely different set of extended registers, I found
+       it necessary to split its routines from the others.  Further, I did not
+       have  access  to either a ’67 or a ’77 for testing the new resolutions.
+       If using them causes your monitor/video card to fry, your dog  to  bite
+       you,  and  so  forth,  I  warned  you.  The driver works on my ’87, and
+       that’s all I guarantee.  Period.
+
+       Heh.  Now, if someone wants to try them out ... let  me  know  if  they
+       work.
+
+       New from last release:
+
+       32K  modes  now  work for 640x480 and 800x600.  I found that the Sierra
+       DAC information in VGADOC3.ZIP is, well, wrong.  But, then  again,  the
+       information for the ’87 was wrong also.
+
+       64K  modes  <b>do</b>  <b>not</b>  work.   I can’t even get Oak’s BIOS to enter those
+       modes.
+
+       I have included a 1280x1024x16 mode,  but  I  haven’t  tested  it.   My
+       monitor  can’t handle that resolution.  According to the documentation,
+       with 2 megs the ’87 should be able to do  an  interlaced  1280x1024x256
+       ...  again,  I  couldn’t get the BIOS to do the mode.  I haven’t 2 megs
+       anyway, so there it sits.
+
+       I have included routines for entering and leaving  linear  mode.   They
+       <b>should</b>  work,  but  they  don’t.   It looks like a pointer to the frame
+       buffer is not being passed to SVGALIB.  I’ve been  fighting  with  this
+       one  for a month.  If anyone wants to play with this, let me know if it
+       can be make to work.  I’ve got exams that I need to pass.
+
+       Tidbit: I pulled the extended register info  out  of  the  video  BIOS.
+       When  the  information  thus  obtained  failed  to work, I procured the
+       OTI-087 data book.  It appears that Oak’s video BIOS sets various modes
+       incorrectly   (e.g.   setting   8-bit  color  as  4,  wrong  dot  clock
+       frequencies, etc.).  Sort of makes me wonder ...
+
+       Christopher M. Wiles (<a href="mailto:a0017097@wsuaix.csc.wsu.edu">a0017097@wsuaix.csc.wsu.edu</a>)
+       12 September 1994
+
+</pre><h4 id="contenttoc8"><b>6.</b> <b>GOALS</b></h4><pre>       I think the ability to  use  a  VGA/SVGA  graphics  resolution  in  one
+       virtual   console,  and  being  able  to  switch  to  any other virtual
+       console and back makes a fairly useful implementation of graphics modes
+       in the Linux console.
+
+       Programs  that  use  <b>svgalib</b>  must  be  setuid  root.  I don’t know how
+       desirable it is to have this changed; direct port access can hardly  be
+       done  without.  Root  privileges  can  now  be  given  up  right  after
+       initialization. I noticed some unimplemented stuff in the kernel header
+       files  that  may  be  useful,  although  doing all register I/O via the
+       kernel  would  incur  a  significant  context-switching  overhead.   An
+       alternative  might  be to have a pseudo <u>/dev/vga</u> device that yields the
+       required permissions when opened, the device being readable by programs
+       in group vga.
+
+       It  is important that textmode is restored properly and reliably; it is
+       fairly reliable at the moment, but  fast  console  switching  back  and
+       forth  between  two  consoles running graphics can give problems.  Wild
+       virtual console switching also sometimes corrupts the contents  of  the
+       textmode screen buffer (not the textmode registers or font).  Also if a
+       program crashes it may write into the area  where  the  saved  textmode
+       registers  are  stored,  causing textmode not be restored correctly. It
+       would be a good idea to somehow store this information in a ’safe’ area
+       (say  a  kernel buffer). Note that the <b><a href="http://manpages.ubuntu.com/manpages/dapper/man3/vga_safety_fork.3.html">vga_safety_fork</a></b>(3) thing has the
+       same idea.
+
+       Currently, programs that are in graphics mode are suspended  while  not
+       in the current virtual console. Would it be a good idea to let them run
+       in the background, virtualizing framebuffer actions (this should not be
+       too  hard for linear banked SVGA modes)? It would be nice to have, say,
+       a raytracer with a real-time display run in  the  background  (although
+       just  using a separate real-time viewing program is much more elegant).
+
+       Anyone wanting to rewrite it all  in  a  cleaner  way  (something  with
+       loadable   kernel   modules  shouldn’t  hurt  performance  with  linear
+       framebuffer/vgagl type applications) is encouraged.
+
+       Also,  if  anyone  feels  really  strongly  about  a  low-resource  and
+       truecolor supporting graphical window environment with cut-and-paste, I
+       believe it would be surprisingly little work to come up with  a  simple
+       but  very  useful  client-server  system  with  shmem,  the most useful
+       applications being fairly trivial to write (e.g. shell window,   bitmap
+       viewer).     And many X apps would port trivially.
+
+       This  is  old information, please be sure to read <b><a href="http://manpages.ubuntu.com/manpages/dapper/man7/svgalib.faq.7.html">svgalib.faq</a></b>(7) if you
+       are interested in further goals.
+
+</pre><h4 id="contenttoc9"><b>7.</b> <b>REFERENCES</b></h4><pre>       The latest version of  svgalib  can  be  found  on  <u>sunsite.unc.edu</u>  in
+       <u>/pub/Linux/libs/graphics</u>  or  <u>tsx-11.mit.edu</u> in <u>/pub/linux/sources/libs</u>
+       as <u>svgalib-X.X.X.tar.gz</u>.  As of this  writing  the  latest  version  is
+       <u>svgalib-1.4.1.tar.gz</u>.  There are countless mirrors of these ftp servers
+       in the world. Certainly a server close to you will carry it.
+
+       The       original       VGAlib       is       on       <u>tsx-11.mit.edu</u>,
+       <u>pub/linux/sources/libs/vgalib12.tar.Z</u>.   <u>tvgalib-1.0.tar.Z</u>  is  in  the
+       same directory.
+
+       SLS has long been distributing an old  version  of  VGAlib.   Slackware
+       keeps  a  fairly up-to-date version of svgalib, but it may be installed
+       in different directories from what svgalib likes to do by default.  The
+       current  svgalib  install tries to remove most of this. It also removes
+       <u>/usr/bin/setmclk</u> and <u>/usr/bin/convfont</u>, which is  a  security  risk  if
+       setuid-root.  Actually the recent makefiles try to do a really good job
+       to cleanup the mess which some distributions make.
+
+       If you want to recompile the a.out shared library, you  will  need  the
+       DLL  ’tools’  package  (found  on <u>tsx-11.mit.edu</u>, <u>GCC</u> dir).  To make it
+       work with recent ELF compiler’s you actually need to hand patch it. You
+       should  probably  not  try  to compile it. Compiling the ELF library is
+       deadly simple.
+
+       And here is a list of other  references  which  is  horribly  outdated.
+       There  are  many  more  svgalib applications as well as the directories
+       might have changed.  However, these will give you  a  start  point  and
+       names to hunt for on CD’s or in ftp archives.
+
+   <b>Viewers</b> <b>(in</b> <b>/pub/Linux/apps/graphics/viewers</b> <b>on</b> <b>sunsite.unc.edu):</b>
+       <b>spic</b>   Picture viewer; JPG/PPM/GIF; truecolor; scrolling.
+       <b>zgv</b>    Full-featured viewer with nice file selector.
+       <b>see-jpeg</b>
+              Shows picture as it is being built up.
+       <b>mpeg-linux</b>
+              svgalib  port  of the Berkeley MPEG decoder (mpeg_play); it also
+              includes an X binary.
+       <b>flip</b>   FLI/FLC player (supports SVGA-resolution).
+
+   <b>Games</b> <b>(in</b> <b>/pub/Linux/games</b> <b>on</b> <b>sunsite.unc.edu):</b>
+       <b>bdash</b>  B*lderdash clone with sound.
+       <b>sasteroids</b>
+              Very smooth arcade asteroids game.
+       <b>yatzy</b>  Neat mouse controlled dice game.
+       <b>vga_cardgames</b>
+              Collection of graphical card games.
+       <b>vga_gamespack</b>
+              Connect4, othello and mines.
+       <b>wt</b>     Free state-of-the-art Doom-like engine.
+       <b>Maelstrom</b>
+              A very nice asteroids style game port from Mac.
+       <b>Koules</b> A game. (I’ve no idea what it looks like)
+
+   <b>Docs</b>
+       In the vga directory of the <b>SIMTEL</b> <b>MSDOS</b> collection, there is a package
+       called  <u>vgadoc3</u> which is a collection of VGA/SVGA register information.
+
+       The XFree86  driver  sources  distributed  with  the  link-kit  may  be
+       helpful.
+
+   <b>Miscellaneous</b>
+       There’s  an  alternative RAW-mode keyboard library by Russell Marks for
+       use with <b>svgalib</b> on <u>sunsite.unc.edu</u>.
+
+       <b>LIBGRX</b>, the extensive framebuffer library by  Csaba  Biegl  distributed
+       with  <b>DJGPP</b>,  has  been  ported  to  Linux.  Contact  Hartmut  Schirmer
+       (<a href="mailto:phc27@rz.uni-kiel.d400.de">phc27@rz.uni-kiel.d400.de</a>, subject prefix "HARTMUT:"). A  more  up-to-
+       date   port   by   Daniel   Jackson  (<a href="mailto:djackson@icomp.intel.com">djackson@icomp.intel.com</a>)  is  on
+       <u>sunsite.unc.edu</u>.
+
+       The  vgalib  ghostscript  device  driver  sources  can  be   found   on
+       <u>sunsite.unc.edu</u>,  <u>/pub/Linux/apps/graphics</u>.   Ghostscript  patches from
+       Slackware: <u>ftp.cdrom.com</u>,  <u>/pub/linux/misc</u>.   <b>gnuplot</b>  patches  are  on
+       <u>sunsite.unc.edu</u>.
+
+       Mitch  D’Souza  has  written font functions that work in 16 color modes
+       and can use VGA textmode (codepage format) fonts; these can be found in
+       his  <b>g3fax</b>  package  in <u>sunsite.unc.edu</u>.  These functions may go into a
+       later version of <b>svgalib</b>.
+
+</pre><h4 id="contenttoc10"><b>8.</b> <b>KNOWN</b> <b>BUGS</b></h4><pre>       This section is most probably outdated, none of these problems  are  no
+       longer reported.
+
+       Using a 132 column textmode may cause graphics modes to fail. Try using
+       something like 80x28.
+
+       The console switching doesn’t preserve some registers that may be  used
+       to draw in planar VGA modes.
+
+       Wild  console  switching  can  cause  the  text screen to be corrupted,
+       especially when switching between two graphics consoles.
+
+       On ET4000, having run XFree86 may cause high resolution modes  to  fail
+       (this is more XFree86’s fault).
+
+       The  Trident  probing  routine in the XFree86 server may cause standard
+       VGA modes to fail after exiting X on a Cirrus. Try putting a  ’Chipset’
+       line in your Xconfig to avoid the Trident probe, or use the link kit to
+       build a server without the Trident driver.  Saving  and  restoring  the
+       textmode  registers with savetextmode/textmode (restoretextmode) should
+       also work. [Note: svgalib now resets the particular extended  register,
+       but  only  if the Cirrus driver is used (i.e. the chipset is not forced
+       to VGA)] [This is fixed in XFree86 v2.1]
+
+       Some Paradise VGA cards may not work even in standard  VGA  modes.  Can
+       anyone confirm this?
+
+       Piping  data into a graphics program has problems. I am not sure why. A
+       pity, since zcatting a 5Mb FLC file into flip on a 4Mb machine would be
+       fun.
+
+       The   <b>tseng3.exe</b>   DOS   program  include  as  source  in  the  svgalib
+       distribution doesn’t recognize any modes on some  ET4000  cards.   Also
+       ET4000  cards  with  a Acumos/Cirrus DAC may only work correctly in 64K
+       color mode.
+
+</pre><h4 id="contenttoc11"><b>FILES</b></h4><pre>       <u>/etc/vga/libvga.config</u>
+       <u>/etc/vga/libvga.et4000</u>
+
+</pre><h4 id="contenttoc12"><b>SEE</b> <b>ALSO</b></h4><pre>       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man7/svgalib.et4000.7.html">svgalib.et4000</a></b>(7),   <b><a href="http://manpages.ubuntu.com/manpages/dapper/man7/svgalib.chips.7.html">svgalib.chips</a></b>(7),   <b><a href="http://manpages.ubuntu.com/manpages/dapper/man7/svgalib.mach32.7.html">svgalib.mach32</a></b>(7),   <b><a href="http://manpages.ubuntu.com/manpages/dapper/man7/vgagl.7.html">vgagl</a></b>(7),
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man5/libvga.config.5.html">libvga.config</a></b>(5),    <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/3d.6.html">3d</a></b>(6),    <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/accel.6.html">accel</a></b>(6),    <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/bg_test.6.html">bg_test</a></b>(6),   <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/eventtest.6.html">eventtest</a></b>(6),
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/forktest.6.html">forktest</a></b>(6), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/fun.6.html">fun</a></b>(6), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/keytest.6.html">keytest</a></b>(6), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man5/lineart.5.html">lineart</a></b>(5), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/mousetest.6.html">mousetest</a></b>(6),  <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/joytest.6.html">joytest</a></b>(6),
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/mjoytest.6.html">mjoytest</a></b>(6),   <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/scrolltest.6.html">scrolltest</a></b>(6),   <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/speedtest.6.html">speedtest</a></b>(6),   <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/spin.6.html">spin</a></b>(6),  <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/testaccel.6.html">testaccel</a></b>(6),
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/testgl.6.html">testgl</a></b>(6),   <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/testlinear.6.html">testlinear</a></b>(6),    <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/vgatest.6.html">vgatest</a></b>(6),    <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/plane.6.html">plane</a></b>(6),    <b><a href="http://manpages.ubuntu.com/manpages/dapper/man6/wrapdemo.6.html">wrapdemo</a></b>(6),
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/convfont.1.html">convfont</a></b>(1),       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/dumpreg.1.html">dumpreg</a></b>(1),       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/fix132x43.1.html">fix132x43</a></b>(1),      <b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/restorefont.1.html">restorefont</a></b>(1),
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/restorepalette.1.html">restorepalette</a></b>(1),   <b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/restoretextmode.1.html">restoretextmode</a></b>(1),   <b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/runx.1.html">runx</a></b>(1),    <b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/savetextmode.1.html">savetextmode</a></b>(1),
+       <b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/setmclk.1.html">setmclk</a></b>(1), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/textmode.1.html">textmode</a></b>(1), <b><a href="http://manpages.ubuntu.com/manpages/dapper/man1/mach32info.1.html">mach32info</a></b>(1).
+
+</pre><h4 id="contenttoc13"><b>AUTHOR</b></h4><pre>       There  are  many  authors  of  svgalib. This page was edited by Michael
+       Weller &lt;<a href="mailto:eowmob@exp-math.uni-essen.de">eowmob@exp-math.uni-essen.de</a>&gt;.  The original documentation  and
+       most of <b>svgalib</b> was done by Harm Hanemaayer &lt;<a href="mailto:H.Hanemaayer@inter.nl.net">H.Hanemaayer@inter.nl.net</a>&gt;
+       though.
+</pre>
+
+                </div>
+            </div>
+            <div id="copyright">
+                <p>
+                Powered by the <a href="https://launchpad.net/ubuntu-manpage-repository">Ubuntu Manpage Repository</a> generator
+                maintained by <a href="http://blog.dustinkirkland.com/">Dustin Kirkland</a><br>
+                © 2010 Canonical Ltd. Ubuntu and Canonical are registered trademarks of Canonical Ltd.
+                </p>
+            </div>
+        </div>
+    
+
+
+</body></html>

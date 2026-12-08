@@ -1,0 +1,261 @@
+
+soc_probe
+	struct snd_soc_card *card = platform_get_drvdata(pdev); = &snd_soc_s3c24xx_uda134x
+	snd_soc_register_card
+		for (i = 0; i < card->num_links; i++) {
+		{
+			// snd_soc_dai_link里必须指定有codec_name,platform_name,cpu_dai_name
+		}
+		
+		snd_soc_initialize_card_lists(card);
+		
+		card->rtd = devm_kzalloc...
+		
+		list_add(&card->list, &card_list);
+		snd_soc_instantiate_cards();
+				list_for_each_entry(card, &card_list, list)
+					snd_soc_instantiate_card(card);
+							/* bind DAIs */
+							for (i = 0; i < card->num_links; i++)
+								soc_bind_dai_link(card, i);
+								   1. find cpu_dai
+								      根据card->dai_link[].cpu_dai_name的名字找到CPU DAI, 即s3c24xx-i2s.c中的 s3c24xx_i2s_dai
+								      找到后, rtd->cpu_dai = cpu_dai; = &s3c24xx_i2s_dai
+								   2. find_codec
+								      根据card->dai_link[].codec_name的名字找到codec, 即uda134x.c里的soc_codec_dev_uda134x
+								      找到后, rtd->codec = codec;
+								   3. CODEC found, so find CODEC DAI
+								      根据card->dai_link[].codec_dai_name找到codec中的DAI,即uda134x.c里的uda134x_dai
+								      找到后, rtd->codec_dai = &uda134x_dai
+								   4. find_platform
+								      根据card->dai_link[].dai_link->platform_name找到platform, 即dma.c里的samsung_asoc_platform
+								      找到后, rtd->platform = &samsung_asoc_platform
+					     
+					     
+					     snd_card_create	
+					     		snd_ctl_create(card);
+					     				snd_device_new(card, SNDRV_DEV_CONTROL, card, &ops) , ops里有 snd_ctl_dev_register > snd_register_device (snd_ctl_f_ops)
+					     
+					     /* initialise the sound card only once */
+					     if (card->probe) { ret = card->probe(card); // 无
+					     
+					     /* early DAI link probe */
+					     for (order = SND_SOC_COMP_ORDER_FIRST; order <= SND_SOC_COMP_ORDER_LAST; order++) {
+					       for (i = 0; i < card->num_links; i++) {
+					         ret = soc_probe_dai_link(card, i, order);
+					                   1. /* probe the cpu_dai */
+					                      ret = cpu_dai->driver->probe(cpu_dai); 
+					                               s3c24xx_i2s_probe
+					                                  // 初始化S3C2440 I2S
+					                   2. /* probe the CODEC */
+					                      soc_probe_codec
+					                      		uda134x_soc_probe
+					                      				初始化uda1341: uda134x_reset(codec);
+					                      				snd_soc_add_codec_controls(codec, uda1341_snd_controls, ARRAY_SIZE(uda1341_snd_controls));
+					                      				
+																				if (driver->controls)
+																					snd_soc_add_codec_controls(codec, driver->controls,
+																							     driver->num_controls);
+																				if (driver->dapm_routes)
+																					snd_soc_dapm_add_routes(&codec->dapm, driver->dapm_routes,
+																								driver->num_dapm_routes);
+                              3. /* probe the platform */
+                                 soc_probe_platform
+                                 		ret = driver->probe(platform); // 无
+                              
+                              4. /* probe the CODEC DAI */
+                                 ret = codec_dai->driver->probe(codec_dai); // 无
+                                                            
+                              5. /* create the pcm */   
+                                 ret = soc_new_pcm(rtd, num);
+                                 		struct snd_pcm_ops *soc_pcm_ops = &rtd->ops;
+																		soc_pcm_ops->open	= soc_pcm_open;
+																		soc_pcm_ops->close	= soc_pcm_close;
+																		soc_pcm_ops->hw_params	= soc_pcm_hw_params;
+																		soc_pcm_ops->hw_free	= soc_pcm_hw_free;
+																		soc_pcm_ops->prepare	= soc_pcm_prepare;
+																		soc_pcm_ops->trigger	= soc_pcm_trigger;
+																		soc_pcm_ops->pointer	= soc_pcm_pointer;
+
+																		if (platform->driver->ops) {
+																			soc_pcm_ops->mmap = platform->driver->ops->mmap;
+																			soc_pcm_ops->pointer = platform->driver->ops->pointer;
+																			soc_pcm_ops->ioctl = platform->driver->ops->ioctl;     // ioctl!!!!!!!
+																			soc_pcm_ops->copy = platform->driver->ops->copy;
+																			soc_pcm_ops->silence = platform->driver->ops->silence;
+																			soc_pcm_ops->ack = platform->driver->ops->ack;
+																			soc_pcm_ops->page = platform->driver->ops->page;
+																		}
+
+																		snd_pcm_new
+																				soc_pcm_ops = &rtd->ops;
+
+																				
+																				int snd_pcm_new(struct snd_card *card, const char *id, int device,int playback_count, int capture_count, struct snd_pcm **rpcm) (.dev_register =	snd_pcm_dev_register,)																						list_add(&dev->list, &card->devices);
+																				       snd_pcm_new_stream(struct snd_pcm *pcm, int stream, int substream_count)
+																				       		for (idx = 0, prev = NULL; idx < substream_count; idx++) {
+																				       				substream->pcm = pcm;
+																				       				substream->pstr = pstr;
+																				       				substream->number = idx;
+																				       				substream->stream = stream;
+																		if (playback)
+																			snd_pcm_set_ops(pcm, SNDRV_PCM_STREAM_PLAYBACK, soc_pcm_ops);
+																					substream->ops = ops;
+																	
+																		if (capture)
+																			snd_pcm_set_ops(pcm, SNDRV_PCM_STREAM_CAPTURE, soc_pcm_ops);
+																		
+																		ret = platform->driver->pcm_new(rtd); // dma.c, dma_new
+																		
+					     snd_card_register              
+					     		snd_device_register_all(card)
+					     				list_for_each_entry(dev, &card->devices, list) {
+					     						(err = dev->ops->dev_register(dev))
+								      对于control: snd_ctl_dev_register (control.c)
+								                      snd_register_device(SNDRV_DEVICE_TYPE_CONTROL, card, -1, &snd_ctl_f_ops, card, name)
+								      对于pcm    : snd_pcm_dev_register (pcm.c)
+								                      for (cidx = 0; cidx < 2; cidx++) {
+								                            snd_register_device_for_dev(devtype, pcm->card, pcm->device, &snd_pcm_f_ops[cidx], pcm, str, dev)
+								                            
+APP对驱动的操作：
+open: /dev/snd/controlC0:
+snd_ctl_open
+	ctl = kzalloc(sizeof(*ctl), GFP_KERNEL);
+	ctl->card = card;
+	ctl->prefer_pcm_subdevice = -1;
+	ctl->prefer_rawmidi_subdevice = -1;
+	ctl->pid = get_pid(task_pid(current));
+	file->private_data = ctl;
+	
+
+
+SNDRV_CTL_IOCTL_CARD_INFO
+	snd_ctl_ioctl
+		snd_ctl_card_info(card, ctl, cmd, argp)
+				info->card = card->number;
+				strlcpy(info->id, card->id, sizeof(info->id));
+				strlcpy(info->driver, card->driver, sizeof(info->driver));
+				strlcpy(info->name, card->shortname, sizeof(info->name));
+				strlcpy(info->longname, card->longname, sizeof(info->longname));
+				strlcpy(info->mixername, card->mixername, sizeof(info->mixername));
+				strlcpy(info->components, card->components, sizeof(info->components));
+			
+
+SNDRV_CTL_IOCTL_PVERSION
+	snd_ctl_ioctl
+		put_user(SNDRV_CTL_VERSION, ip) /* #define SNDRV_CTL_VERSION		SNDRV_PROTOCOL_VERSION(2, 0, 7) */
+
+SNDRV_CTL_IOCTL_PCM_PREFER_SUBDEVICE
+	snd_ctl_ioctl
+		snd_pcm_control_ioctl
+			list_for_each_entry(p, &snd_control_ioctls, list) {
+					err = p->fioctl(card, ctl, cmd, arg);
+										snd_pcm_control_ioctl
+												get_user(val, (int __user *)arg)
+												control->prefer_pcm_subdevice = val;
+ 
+alsa_pcm_init  (pcm.c)
+	snd_ctl_register_ioctl(snd_pcm_control_ioctl);
+		_snd_ctl_register_ioctl(fcn, &snd_control_ioctls);
+
+snd_pcm_f_ops[0]
+open: /dev/snd/pcmC0D0p:
+	snd_pcm_playback_open
+		snd_pcm_open(file, pcm, SNDRV_PCM_STREAM_PLAYBACK);
+				snd_pcm_open_file(file, pcm, stream);
+					snd_pcm_open_substream(pcm, stream, file, &substream);
+							snd_pcm_attach_substream(pcm, stream, file, &substream);									
+							err = snd_pcm_hw_constraints_init(substream);
+											
+					pcm_file = kzalloc(sizeof(*pcm_file), GFP_KERNEL);						
+					pcm_file->substream = substream;
+					file->private_data = pcm_file;
+
+ioctl: snd_pcm_playback_ioctl > snd_pcm_playback_ioctl1 
+
+SNDRV_PCM_IOCTL_INFO      : snd_pcm_info_user > snd_pcm_info 
+SNDRV_PCM_IOCTL_PVERSION  : put_user(SNDRV_PCM_VERSION, (int __user *)arg) ? -EFAULT : 0;
+														#define SNDRV_PCM_VERSION		SNDRV_PROTOCOL_VERSION(2, 0, 10)
+SNDRV_PCM_IOCTL_TTSTAMP   : snd_pcm_tstamp(substream, arg), 传入的值是SNDRV_PCM_TSTAMP_TYPE_GETTIMEOFDAY或SNDRV_PCM_TSTAMP_TYPE_MONOTONIC
+													  struct snd_pcm_runtime *runtime = substream->runtime;
+													  runtime->tstamp_type = SNDRV_PCM_TSTAMP_TYPE_GETTIMEOFDAY;
+													  
+SNDRV_PCM_IOCTL_SYNC_PTR  : snd_pcm_sync_ptr(substream, arg)
+                            
+SNDRV_PCM_IOCTL_HW_REFINE : snd_pcm_hw_refine_user(substream, arg) > snd_pcm_hw_refine > 没有涉及硬件操作
+
+
+SNDRV_PCM_IOCTL_HW_PARAMS : snd_pcm_hw_params_user(substream, arg);
+																snd_pcm_hw_params(substream, params);
+																			err = snd_pcm_hw_refine(substream, params);
+																			err = snd_pcm_hw_params_choose(substream, params);
+																			err = substream->ops->hw_params(substream, params);
+																							  soc_pcm_hw_params
+																										ret = rtd->dai_link->ops->hw_params(substream, params);
+																										ret = codec_dai->driver->ops->hw_params(substream, params, codec_dai);
+																										ret = cpu_dai->driver->ops->hw_params(substream, params, cpu_dai); // s3c24xx_i2s_hw_params
+																										ret = platform->driver->ops->hw_params(substream, params);
+SNDRV_PCM_IOCTL_SYNC_PTR  : 
+SNDRV_PCM_IOCTL_SW_PARAMS : snd_pcm_sw_params_user(substream, arg) > snd_pcm_sw_params > 
+SNDRV_PCM_IOCTL_SYNC_PTR
+SNDRV_PCM_IOCTL_PREPARE   : snd_pcm_prepare(substream, file) > 
+                               snd_power_wait
+                               snd_pcm_action_nonatomic
+                               		......
+                               			soc_pcm_prepare
+                               					ret = rtd->dai_link->ops->prepare(substream);  // s3c34xx_uda134x.c, 空
+                               					ret = platform->driver->ops->prepare(substream); // dma.c: dma_prepare
+                               					ret = codec_dai->driver->ops->prepare(substream, codec_dai);  // uda134x.c, 空
+                               					ret = cpu_dai->driver->ops->prepare(substream, cpu_dai); // s3c24xx-i2s.c中的 s3c24xx_i2s_dai, 空
+                               					
+                               					snd_soc_dai_digital_mute(codec_dai, 0);
+                               							dai->driver->ops->digital_mute(dai, mute); // uda134x.c,uda134x_mute
+SNDRV_PCM_IOCTL_SYNC_PTR
+SNDRV_PCM_IOCTL_SW_PARAMS
+SNDRV_PCM_IOCTL_WRITEI_FRAMES : copy_from_user(&xferi, _xferi, sizeof(xferi)
+															  snd_pcm_lib_write
+															  		snd_pcm_lib_write1(substream, (unsigned long)buf, size, nonblock, snd_pcm_lib_write_transfer)
+															  					err = transfer(substream, appl_ofs, data, offset, frames);
+															  					if (runtime->status->state == SNDRV_PCM_STATE_PREPARED...
+															  								err = snd_pcm_start(substream);
+															  												snd_pcm_action(&snd_pcm_action_start, substream, SNDRV_PCM_STATE_RUNNING);
+															  												....
+															  														snd_pcm_do_start
+															  																substream->ops->trigger
+															  																		soc_pcm_trigger
+															  																				ret = codec_dai->driver->ops->trigger(substream, cmd, codec_dai); // uda134x.c, uda134x_dai_ops, null
+															  																				ret = platform->driver->ops->trigger(substream, cmd); // dma.c, dma_trigger,
+															  																				ret = cpu_dai->driver->ops->trigger(substream, cmd, cpu_dai); // s3c24xx-i2s.c, s3c24xx_i2s_trigger
+															  																				
+															  __put_user(result, &_xferi->result);    
+SNDRV_PCM_IOCTL_SYNC_PTR
+SNDRV_PCM_IOCTL_DRAIN     : snd_pcm_drain(substream, file);
+													  		snd_pcm_action(&snd_pcm_action_drain_init, substream, 0);
+													  		snd_pcm_stop(substream, SNDRV_PCM_STATE_SETUP);
+													  				snd_pcm_action(&snd_pcm_action_stop, substream, state);
+SNDRV_PCM_IOCTL_DROP      : snd_pcm_drop(substream)
+															   snd_pcm_stop(substream, SNDRV_PCM_STATE_SETUP);	
+															       snd_pcm_action(&snd_pcm_action_stop, substream, state);
+															   			
+SNDRV_PCM_IOCTL_HW_FREE   : snd_pcm_hw_free(substream) 
+																result = substream->ops->hw_free(substream);	
+                                       soc_pcm_hw_free
+                                       		/* apply codec digital mute */
+                                       		snd_soc_dai_digital_mute(codec_dai, 1);
+                                       				dai->driver->ops->digital_mute(dai, mute);
+                                       						uda134x_mute // uda134x.c
+                                       						
+                                       		/* free any machine hw params */
+                                       		rtd->dai_link->ops->hw_free(substream); // s3c24xx_uda134x.c, null
+                                       		
+                                       		/* free any DMA resources */
+                                       		platform->driver->ops->hw_free(substream); // dma_hw_free, dma.c
+                                       		
+                                       		/* now free hw params for the DAIs  */
+                                       		codec_dai->driver->ops->hw_free(substream, codec_dai); // uda134x.c, null
+                                       		cpu_dai->driver->ops->hw_free(substream, cpu_dai); // s3c24xx-i2s.c, null
+
+
+                                       		
+
+

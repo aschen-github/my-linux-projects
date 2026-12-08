@@ -1,0 +1,213 @@
+﻿调用过程
+1. open(device, O_RDWR)
+        videobuf_queue_vmalloc_init
+        	videobuf_queue_core_init(q, ops, dev, irqlock, type, field, msize,
+        				 priv, &qops);
+        	与之相似的函数有：videobuf_queue_dma_contig_init			 
+        
+2. ioctl(h->fd,VIDIOC_QUERYCAP,&h->cap)
+        ops->vidioc_querycap(file, fh, cap);
+            	cap->device_caps = V4L2_CAP_VIDEO_CAPTURE | V4L2_CAP_STREAMING |
+            			    V4L2_CAP_READWRITE;
+            	cap->capabilities = cap->device_caps | V4L2_CAP_DEVICE_CAPS;
+            	// 如果能通过read/write接口调用的话，cap->capabilities会有一项V4L2_CAP_READWRITE,通过ioctl则有V4L2_CAP_STREAMING
+            	// 这里只有V4L2_CAP_VIDEO_CAPTURE而没有V4L2_CAP_VIDEO_OVERLAY，所以在xawtv里选择Caputre时不能选中里面的overlay
+            
+3. fcntl(h->fd,F_SETFD,FD_CLOEXEC);
+4. for ()  // 查看有多少个输入源, 在xawtv里可以选择video source
+     ioctl(h->fd, VIDIOC_ENUMINPUT, &h->inp[h->ninputs]);
+        ops->vidioc_enum_input
+            	inp->type = V4L2_INPUT_TYPE_CAMERA;
+            	inp->std = V4L2_STD_525_60;
+            	sprintf(inp->name, "Camera %u", inp->index);
+        
+5. for ()  // Supported tv norms, 所支持的电视制式
+           // video_device的tvnorms里每位表示一种电视制式,某位为1表示支持该种制式
+           // 这些位的含义在v4l2-ioctl.c的standards数组里有描述
+           // 在xawtv里可以从TV norm选项上去设置它
+           // 一个设备可能支持多种制式，多次调用ioctl就可以返回它能支持的所有制式(传入的v4l2_standard参数要在index设置0，1，2，．．．)
+           // 在vivi.c里：	.tvnorms              = V4L2_STD_525_60,
+     ioctl(h->fd, VIDIOC_ENUMSTD, &h->std[h->nstds]);
+
+#define V4L2_STD_525_60		(V4L2_STD_PAL_M		|\
+				 V4L2_STD_PAL_60	|\
+				 V4L2_STD_NTSC		|\
+				 V4L2_STD_NTSC_443)
+
+6. for ()  // 查看所支持的图像格式；YUYV、RGB等，来自vivi.c的v4l2_ioctl_ops.vidioc_enum_fmt_vid_cap
+	h->fmt[h->nfmts].index = h->nfmts;
+	h->fmt[h->nfmts].type  = V4L2_BUF_TYPE_VIDEO_CAPTURE;
+	if (-1 == xioctl(h->fd, VIDIOC_ENUM_FMT, &h->fmt[h->nfmts], EINVAL))
+
+7. // 用处不大,不用设置,v4l2_video_std_frame_period
+   // 
+    h->streamparm.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
+    ioctl(h->fd,VIDIOC_G_PARM,&h->streamparm);
+
+8. ioctl(h->fd, VIDIOC_QUERYCTRL, &h->ctl[i]       // 没有的话也可以，只是xawtv的界面少了很多设置，比如亮度等设置
+   分两类：
+   a. h->ctl[i].id = V4L2_CID_BASE+i;
+   b. h->ctl[i+MAX_CTRL].id = V4L2_CID_PRIVATE_BASE+i;
+   
+   调用vivi.c的vidioc_queryctrl, 直接copy返回参数
+
+
+下面的9、10、11都是在xawtv的v4l2_read_attr里被调用
+
+9. ioctl(h->fd,VIDIOC_G_STD,&std)    // 返回正在使用的制式, 不支持VIDIOC_G_STD也可以
+        返回*id = vfd->current_norm;   
+10. ioctl(h->fd,VIDIOC_G_INPUT,&value)  // 不设置也可以
+        调用vivi.c的vidioc_g_input    // 估计就是步骤4所查得到输入源之一(返回那个正在使用的)
+
+11. ioctl(h->fd,VIDIOC_G_CTRL,&c);  返回某个属性 // 不支持也可以
+
+    // VIDIOC_G_CTRL, VIDIOC_S_CTRL 都可以不支持
+
+
+12. ioctl(h->fd, VIDIOC_S_FMT, &h->fmt_v4l2)     
+
+    // 对于自己编译的xawtv:
+    // VIDIOC_G_FMT实际上并没有用着，只是在VIDIOC_REQBUFS/VIDIOC_QUERYBUF/VIDIOC_QBUF/VIDIOC_DQBUF/VIDIOC_G_PARM/VIDIOC_S_PARM调用check_fmt
+    // 而check_fmt只是简单地判断有无vidioc_g_fmt_vid_cap函数, 所以vidioc_g_fmt_vid_cap完全可以写为空函数
+    // 
+    // 对于apt-get安装的xawtv:
+    // 必须有VIDIOC_G_FMT,VIDIOC_TRY_FMT,
+
+13. ioctl(h->fd, VIDIOC_REQBUFS    // 驱动遵守这条原则：资源在使用时才会分配, buf也是在应用程序执行mmap时才分配的, VIDIOC_REQBUFS只是分配头部信息
+                                   // 自己写的驱动里直接调用videobuf_reqbufs，它只是构造一些头部信息             
+                                   // app调用VIDIOC_REQBUFS时先设置申请的内存类型为V4L2_MEMORY_MMAP
+    		ret = ops->vidioc_reqbufs(file, fh, p);
+                    vivi.c vidioc_reqbufs
+                                videobuf_reqbufs (videobuf-core.c)
+                                    用到videobuf_queue_ops
+                                   	q->ops->buf_setup(q, &count, &size); // 确认buf的count, size
+                                   	__videobuf_mmap_setup
+                                   	    /* Allocate and initialize buffers */
+                                    	for (i = 0; i < bcount; i++) {
+                                    		q->bufs[i] = videobuf_alloc(q);
+                                                            vb = q->int_ops->alloc(q->msize);
+                                                                    __videobuf_alloc (videobuf-vmalloc.c)
+                                                                        kzalloc
+    
+
+14. ioctl(h->fd, VIDIOC_QUERYBUF   // 就是返回buf的参数
+        ret = ops->vidioc_querybuf(file, fh, p);
+                vivi.c vidioc_querybuf
+                            videobuf_querybuf
+
+    mmap
+        videobuf_mmap_mapper
+            retval = CALL(q, mmap_mapper, q, vma);
+                        q->int_ops->mmap_mapper
+                            __videobuf_mmap_mapper
+                                    q->bufs[first]->map = map;
+                                	pages = PAGE_ALIGN(vma->vm_end - vma->vm_start);
+                                	mem->vmalloc = vmalloc_user(pages);
+                                
+            
+15. ioctl(h->fd,VIDIOC_QBUF
+        ret = ops->vidioc_qbuf(file, fh, p);
+                vivi.c vidioc_qbuf
+                            videobuf_qbuf                                
+                                buffer_prepare  // vivi.c在这个函数里为构造视频数据做些准备
+                                    precalculate_bars
+                                buf_queue
+
+16. ioctl(h->fd,VIDIOC_STREAMON
+        ret = ops->vidioc_streamon(file, fh, i);
+                vivi.c vidioc_streamon
+                            videobuf_streamon
+                            	list_for_each_entry(buf, &q->stream, stream)
+                            		if (buf->state == VIDEOBUF_PREPARED)
+                            			q->ops->buf_queue(q, buf);
+                            			            vivi.c buffer_queue  // 放入队列 ? 似乎没什么用
+                                                            	buf->vb.state = VIDEOBUF_QUEUED;
+                                                            	list_add_tail(&buf->vb.queue, &vidq->active);                            			                        
+                            	spin_unlock_irqrestore(q->irqlock, flags);
+                            
+                            	wake_up_interruptible_sync(&q->wait);
+
+17.
+    FD_ZERO(&rdset);
+    FD_SET(h->fd, &rdset);
+    switch (select(h->fd + 1, &rdset, NULL, NULL, &tv)) {
+                v4l2-dev.c v4l2_poll
+                                vdev->fops->poll(filp, poll);
+                                    vivi_poll
+                                        videobuf_poll_stream
+                                            poll_wait(file, &buf->done, wait);
+                                                    // 在vivi.c里wake_up(&buf->vb.done);
+
+    ioctl(h->fd,VIDIOC_DQBUF
+        ret = ops->vidioc_dqbuf(file, fh, p);
+                vivi.c vidioc_dqbuf
+                            videobuf_dqbuf
+                                
+     
+
+
+xawtv.c:
+    grabber_init
+        drv = ng_vid_open(ng_dev.video,NULL,NULL,0,&h_drv);
+                    drv->open(device)
+                            v4l2_open
+                                ......
+                                v4l2_add_attr
+                                    
+        f_drv = drv->capabilities(h_drv);
+        add_attrs(drv->list_attrs(h_drv));   // 内容来自上面的v4l2_add_attr
+            
+        
+
+xawtv.c:
+    create_attr_widgets    
+        do_va_cmd(2,"capture",cap_list[j].str);
+            do_command
+                capture_handler
+                    set_capture(i,0);
+                        set_capture_hook
+                            do_capture
+                                video_gd_start
+                                    ng_grabber_setformat
+                                        v4l2_setformat
+                                            ioctl(h->fd, VIDIOC_S_FMT, &h->fmt_v4l2)
+                                    drv->startvideo(h_drv,-1,2);
+                                            v4l2_startvideo
+                                                v4l2_start_streaming
+                                                    ioctl(h->fd, VIDIOC_REQBUFS, &h->reqbufs)
+                                                    ioctl(h->fd, VIDIOC_QUERYBUF, &h->buf_v4l2[i])
+                                                    mmap
+                                                    v4l2_queue_all
+                                                        v4l2_queue_buffer
+                                                            ioctl(h->fd,VIDIOC_QBUF,&h->buf_v4l2[frame])
+                                                            ioctl(h->fd,VIDIOC_STREAMON,&h->fmt_v4l2.type)
+xawtv.c:
+    attr_init();
+        for ()
+            val = attr->read(attr);
+                        v4l2_read_attr
+
+
+xawtv.c:
+    set_defaults
+        多个set_attr
+                attr->write(attr,val);
+                    v4l2_write_attr
+                        ioctl： VIDIOC_S_CTRL/VIDIOC_S_STD/VIDIOC_S_INPUT/VIDIOC_S_TUNER
+        set_capture(defaults.capture,0);
+            set_capture_hook
+                do_capture
+                    video_gd_start
+                        ng_grabber_setformat
+                            v4l2_setformat
+                                ioctl(h->fd, VIDIOC_S_FMT, &h->fmt_v4l2)
+                        drv->startvideo(h_drv,-1,2);
+                                v4l2_startvideo
+                                    v4l2_start_streaming
+                                        ioctl(h->fd, VIDIOC_REQBUFS, &h->reqbufs)
+                                        ioctl(h->fd, VIDIOC_QUERYBUF, &h->buf_v4l2[i])
+                                        mmap
+                                        v4l2_queue_all
+                                            v4l2_queue_buffer
+                                                ioctl(h->fd,VIDIOC_QBUF,&h->buf_v4l2[frame])
+                                                ioctl(h->fd,VIDIOC_STREAMON,&h->fmt_v4l2.type)

@@ -1,0 +1,33 @@
+
+很全:
+https://sigrok.org/wiki/Supported_hardware#Logic_analyzers
+https://sigrok.org/wiki/Downloads
+https://sigrok.org/wiki/Building
+
+某个公司的？
+https://github.com/analogdevicesinc
+https://www.saleae.com/
+
+STM32开源示波器套件，250Mhz采样率，视频教程，硬件设计教程0
+https://item.taobao.com/item.htm?spm=a2oq0.12575281.0.0.50111debAkTYIM&ft=t&id=618746188037
+
+又有一款基于树莓派单片机的16通道100MHz逻辑分析仪，支持sigrok的PulseView
+https://github.com/dotcypress/ula
+
+不同于之前给大家分享的树莓派单片机逻辑分析仪方案，
+这款分析仪直接使用sigrok现成的上位机方案PulseView。
+sigrok功能很强大，各种仪器设备开发都可以使用。
+
+开源软件：
+https://github.com/thanks4opensource/buck50
+
+可参考的硬件：
+https://sigrok.org/wiki/IKALOGIC_Scanalogic-2 Atmel ATmega168 PA (datasheet)
+
+https://sigrok.org/wiki/Sysclk_SLA5032   Microcontroller: Atmel ATmega8A (datasheet)
+https://sigrok.org/wiki/Sysclk_LWLA1034   // STC15F104E 8051-based microcontroller
+https://sigrok.org/wiki/SUMP_compatibles
+https://sigrok.org/wiki/JTAGulator 
+https://sigrok.org/wiki/BeagleLogic  // linux版本
+
+

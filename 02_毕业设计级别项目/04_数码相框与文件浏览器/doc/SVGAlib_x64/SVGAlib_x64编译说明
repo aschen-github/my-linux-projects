@@ -1,0 +1,39 @@
+tar xzf svgalib_1.4.3.orig.tar.gz
+tar xzf svgalib_1.4.3-33.debian.tar.gz
+cd svgalib-1.4.3.orig/
+for file in ../debian/patches/*.patch; do patch -p1 < $file; done  /* 循环打补丁，将上层目录:debian/patches 的补丁全打上*/
+
+
+sudo apt-get install libx86-dev
+sudo cp /usr/local/lib/libvga* -d /lib
+
+
+tar xjf freetype-2.4.10.tar.bz2 
+./configure
+make
+sudo make install
+sudo cp /usr/local/lib/libfreetype*   /lib -d
+
+app: 修改Makefile
+CFLAGS  += -I$(PWD)/include -I/usr/include/freetype2
+改为
+CFLAGS  += -I$(PWD)/include -I/usr/local/include/freetype2
+
+
+
+gcc -o show_file main.o display/disp_manager.o display/fb.o display/crt.o encoding/ascii.o encoding/utf-16be.o encoding/encoding_manager.o encoding/utf-8.o encoding/utf-16le.o draw/draw.o fonts/ascii.o fonts/gbk.o fonts/freetype.o fonts/fonts_manager.o -lvga -lvgagl -lm -lfreetype
+
+
+VGALIB没有成功
+
+在ubuntu上使用fb的方法：
+http://betteros.org/tut/graphics1.php
+
+关键在于：
+int tty_fd = open("/dev/tty0", O_RDWR);
+ioctl(tty_fd,KDSETMODE,KD_GRAPHICS);
+
+...
+
+//At exit:
+ioctl(tty_fd,KDSETMODE,KD_TEXT);
